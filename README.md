@@ -236,7 +236,7 @@ climate-risk-atlas/
 ├── maps/        Boundary files, geometry patch, geometry notes
 ├── docs/        Methodology, data dictionary, publish checklist, audits
 ├── review/      Red Team reports + methodology fixes (adversarial QA)
-├── content/     Draft publication content (not published)
+├── content/     Publication content (published 2026-12-24)
 ├── tests/       Data and output validation tests + QA reports
 └── scripts/     Dataset build, chart, and hero-map scripts
 ```

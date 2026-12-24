@@ -1,7 +1,7 @@
 # Project Status — U.S. Climate & Flood Risk Atlas
 
 Last updated: 2026-12-24 (final publish package)
-State: **APPROVED FOR PUBLISHING, not yet published.** Owner approved
+State: **PUBLISHED 2026-12-24.** GitHub https://github.com/fahadsamara13-collab/us-climate-flood-risk-atlas | Medium https://medium.com/@ranahaddad2000/one-hazard-42-5-of-modeled-expected-loss-what-fema-data-says-about-flooding-in-u-s-counties-3f0cff1f609e | StoryMaps https://storymaps.arcgis.com/stories/26bd130ac6fa42269a1d39c2c96c846a . Owner approved
 2026-12-24: publish on GitHub, Medium, ArcGIS StoryMaps, LinkedIn
 (short post), and X if the account check allows; jsdom/static QA
 accepted with no hosting for real-browser visual QA; accessibility
