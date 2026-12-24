@@ -1,0 +1,12 @@
+# U.S. Climate & Flood Risk Atlas — direct Python dependencies only.
+# Verified installed in the build environment on 2026-12-23 (Python 3.12.3).
+# Local pandas build reports 2.1.4+dfsg; pinned here to the upstream 2.1.4.
+# All other project scripts (build_county_dataset, compute_rankings,
+# suffolk_case_study, tests) use the standard library only.
+# The web app loads exact-version JS from a CDN (d3@7.9.0,
+# topojson-client@3.1.0, d3-geo-projection@4.0.0,
+# d3-composite-projections@2.0.0) — see docs/methodology.md §9.
+matplotlib==3.6.3
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4

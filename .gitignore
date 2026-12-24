@@ -1,0 +1,8 @@
+# Raw FEMA downloads are not redistributed; see README "Data source".
+data/NRI_Table_Counties.csv
+data/NRI_Table_Counties.zip
+data/NRIDataDictionary.csv
+data/NRI_HazardInfo.csv
+data/NRI_metadata_December2025.pdf
+__pycache__/
+*.pyc

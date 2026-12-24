@@ -1,0 +1,1965 @@
+{
+  "meta": {
+    "source": "FEMA National Risk Index v1.20 (December 2025), county table",
+    "n_county_rows": 3232,
+    "n_hazards": 18,
+    "suffolk_fips": "36103",
+    "na_policy": "No fillna(0). Aggregates report n_non_na/n_na; unmodeled components reported as not modeled.",
+    "overlap_threshold_share": 0.25,
+    "attribution": "This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).",
+    "historical_baseline_note": "Historical baseline, not a climate forecast: scores are built mainly from past hazard records and present-day exposure (FEMA National Risk Index, Dec 2025). They do not project future climate conditions.",
+    "rounding_rule": "Rounding: money and population to 3 significant figures, percentiles and shares to 0.1, expected fatality-equivalents to 3 significant figures; components may not sum to totals after rounding. FEMA publishes no confidence intervals \u2014 small rank differences are noise. Dollars are Dec 2024 dollars.",
+    "audit_note": "This JSON is the labelled audit/machine-readable file: it retains raw source-precision values. Publishable text (eal_decomposition.md) rounds money/population to 3 significant figures and shares/percentiles to 0.1, except in that document's labelled audit section."
+  },
+  "composite_national": {
+    "buildings": {
+      "sum": 108220110646.06386,
+      "n_non_na": 3232,
+      "n_na": 0,
+      "n_zero": 0,
+      "share_of_total_pct": 70.38498364890145
+    },
+    "population_equivalence": {
+      "sum": 40715281701.81421,
+      "n_non_na": 3232,
+      "n_na": 0,
+      "n_zero": 0,
+      "share_of_total_pct": 26.48070141246747
+    },
+    "agriculture": {
+      "sum": 4819151628.793499,
+      "n_non_na": 3232,
+      "n_na": 0,
+      "n_zero": 141,
+      "share_of_total_pct": 3.134314930646805
+    },
+    "total": {
+      "sum": 153754543988.94775,
+      "n_non_na": 3232,
+      "n_na": 0,
+      "n_zero": 0
+    },
+    "population_persons": {
+      "sum": 2971.9183718057884,
+      "n_non_na": 3232,
+      "n_na": 0,
+      "n_zero": 0
+    },
+    "reconciliation": {
+      "sum_of_components": 153754543976.67157,
+      "total_minus_components": 12.27618408203125,
+      "relative_gap_pct": 7.984274001628004e-09
+    }
+  },
+  "composite_suffolk": {
+    "buildings": {
+      "value": 277471031.84660614,
+      "share_of_total_pct": 86.57208055993686
+    },
+    "population_equivalence": {
+      "value": 40298959.06470162,
+      "share_of_total_pct": 12.57343769334319
+    },
+    "agriculture": {
+      "value": 2738687.8035810236,
+      "share_of_total_pct": 0.854481635730555
+    },
+    "total": {
+      "value": 320508679.0706194
+    },
+    "population_persons": {
+      "value": 2.941529848386295
+    },
+    "reconciliation": {
+      "sum_of_components": 320508678.71488875,
+      "total_minus_components": 0.35573065280914307,
+      "relative_gap_pct": 1.1098939780372157e-07
+    }
+  },
+  "suffolk_context": {
+    "county": "Suffolk",
+    "state": "New York",
+    "population_2020": 1524969.0,
+    "risk_score": 97.32824427480915,
+    "risk_rating": "Relatively High",
+    "n_scored_counties": 3144,
+    "risk_score_rank_of_scored": 85
+  },
+  "population_equivalence_rate": {
+    "composite_national": {
+      "n_counties_with_positive_persons": 3232,
+      "n_na_persons_or_dollars": 0,
+      "n_zero_persons": 0,
+      "ratio_min": 13699994.377039526,
+      "ratio_max": 13700006.207430847,
+      "ratio_median": 13699999.999693375,
+      "ratio_weighted_total_dollars_over_total_persons": 13700000.002717068,
+      "max_abs_deviation_from_13_700_000": 6.207430846989155
+    },
+    "suffolk": {
+      "persons": 2.941529848386295,
+      "dollars": 40298959.06470162,
+      "ratio": 13700000.048209395
+    }
+  },
+  "per_hazard": [
+    {
+      "prefix": "IFLD",
+      "hazard": "Inland Flooding",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "1996-2023 (28 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 62962605679.50232,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 13,
+          "share_of_hazard_total_pct": 96.46182165274354
+        },
+        "population_persons": {
+          "sum": 137.12027106329302,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 84
+        },
+        "population_equivalence": {
+          "sum": 1878547713.5671134,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 84,
+          "share_of_hazard_total_pct": 2.878027879511234
+        },
+        "agriculture": {
+          "sum": 430893724.3526124,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 233,
+          "share_of_hazard_total_pct": 0.6601504677453285
+        },
+        "total": {
+          "sum": 65272047117.42198,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 4
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 191609716.5408006,
+          "share_of_hazard_total_pct": 99.10432948435432
+        },
+        "population_persons": {
+          "value": 0.124477221185391
+        },
+        "population_equivalence": {
+          "value": 1705337.930239864,
+          "share_of_hazard_total_pct": 0.882034456142368
+        },
+        "agriculture": {
+          "value": 26364.150888306023,
+          "share_of_hazard_total_pct": 0.013636059503556302
+        },
+        "total": {
+          "value": 193341418.62192827
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3148,
+        "n_na_persons_or_dollars": 0,
+        "n_zero_persons": 84,
+        "ratio_min": 13005010.25,
+        "ratio_max": 13743580.688073393,
+        "ratio_median": 13699999.999999993,
+        "ratio_weighted_total_dollars_over_total_persons": 13699999.99999999,
+        "max_abs_deviation_from_13_700_000": 694989.75
+      }
+    },
+    {
+      "prefix": "ERQK",
+      "hazard": "Earthquake",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "2024 dataset",
+      "frequency_model": "Probability",
+      "national": {
+        "buildings": {
+          "sum": 17433324421.461166,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 7,
+          "share_of_hazard_total_pct": 65.83428045861143
+        },
+        "population_persons": {
+          "sum": 660.3864037000001,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 7
+        },
+        "population_equivalence": {
+          "sum": 9047293730.69,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 7,
+          "share_of_hazard_total_pct": 34.16571954138857
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 26480618152.151165,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 7
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 16911894.324094422,
+          "share_of_hazard_total_pct": 79.89090138050634
+        },
+        "population_persons": {
+          "value": 0.3107184
+        },
+        "population_equivalence": {
+          "value": 4256842.08,
+          "share_of_hazard_total_pct": 20.10909861949364
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": 21168736.404094428
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3225,
+        "n_na_persons_or_dollars": 0,
+        "n_zero_persons": 7,
+        "ratio_min": 13699999.999999996,
+        "ratio_max": 13700000.000000002,
+        "ratio_median": 13700000.0,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.0,
+        "max_abs_deviation_from_13_700_000": 3.725290298461914e-09
+      }
+    },
+    {
+      "prefix": "HRCN",
+      "hazard": "Hurricane",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "East 1851-2024 (173 years) / West 1949-2024 (76 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 12960233504.91448,
+          "n_non_na": 2485,
+          "n_na": 747,
+          "n_zero": 167,
+          "share_of_hazard_total_pct": 91.26736944948301
+        },
+        "population_persons": {
+          "sum": 56.85829064293033,
+          "n_non_na": 2485,
+          "n_na": 747,
+          "n_zero": 172
+        },
+        "population_equivalence": {
+          "sum": 778958581.8081458,
+          "n_non_na": 2485,
+          "n_na": 747,
+          "n_zero": 172,
+          "share_of_hazard_total_pct": 5.485510785339704
+        },
+        "agriculture": {
+          "sum": 461100507.54135156,
+          "n_non_na": 2485,
+          "n_na": 747,
+          "n_zero": 279,
+          "share_of_hazard_total_pct": 3.247119765177283
+        },
+        "total": {
+          "sum": 14200292594.263977,
+          "n_non_na": 2485,
+          "n_na": 747,
+          "n_zero": 167
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 39071325.0151263,
+          "share_of_hazard_total_pct": 91.45745499738194
+        },
+        "population_persons": {
+          "value": 0.074873758009044
+        },
+        "population_equivalence": {
+          "value": 1025770.4847239348,
+          "share_of_hazard_total_pct": 2.4011051047785577
+        },
+        "agriculture": {
+          "value": 2623670.146039251,
+          "share_of_hazard_total_pct": 6.141439897839708
+        },
+        "total": {
+          "value": 42720765.6458894
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 2313,
+        "n_na_persons_or_dollars": 747,
+        "n_zero_persons": 172,
+        "ratio_min": 13699806.565478293,
+        "ratio_max": 13700133.764451154,
+        "ratio_median": 13700000.000000002,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.000000006,
+        "max_abs_deviation_from_13_700_000": 193.43452170677483
+      }
+    },
+    {
+      "prefix": "TRND",
+      "hazard": "Tornado",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "1986-2023 (38 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 4669698565.781678,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 40.44242201055014
+        },
+        "population_persons": {
+          "sum": 501.0840368937944,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 0
+        },
+        "population_equivalence": {
+          "sum": 6864851314.007752,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 59.453776291940905
+        },
+        "agriculture": {
+          "sum": 11985494.78991871,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 143,
+          "share_of_hazard_total_pct": 0.10380165474728087
+        },
+        "total": {
+          "sum": 11546535379.516842,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 0
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 2638030.1720570074,
+          "share_of_hazard_total_pct": 73.4090607566938
+        },
+        "population_persons": {
+          "value": 0.0695644419266
+        },
+        "population_equivalence": {
+          "value": 953032.845142,
+          "share_of_hazard_total_pct": 26.52025999293308
+        },
+        "agriculture": {
+          "value": 2539.7563496626035,
+          "share_of_hazard_total_pct": 0.07067437292963302
+        },
+        "total": {
+          "value": 3593602.948824623
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3225,
+        "n_na_persons_or_dollars": 7,
+        "n_zero_persons": 0,
+        "ratio_min": 13699962.987471819,
+        "ratio_max": 13700030.933414105,
+        "ratio_median": 13699999.92844671,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.01708849,
+        "max_abs_deviation_from_13_700_000": 37.01252818107605
+      }
+    },
+    {
+      "prefix": "CWAV",
+      "hazard": "Cold Wave",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "2005-2024 (19 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 33487863.109821044,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 157,
+          "share_of_hazard_total_pct": 0.33901250977276964
+        },
+        "population_persons": {
+          "sum": 681.1445487563415,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 158
+        },
+        "population_equivalence": {
+          "sum": 9331680317.961971,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 158,
+          "share_of_hazard_total_pct": 94.46874393313149
+        },
+        "agriculture": {
+          "sum": 512892994.97951734,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 227,
+          "share_of_hazard_total_pct": 5.192243557095928
+        },
+        "total": {
+          "sum": 9878061176.05129,
+          "n_non_na": 3232,
+          "n_na": 0,
+          "n_zero": 155
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 554.9285160544115,
+          "share_of_hazard_total_pct": 0.004009436925279455
+        },
+        "population_persons": {
+          "value": 1.008666317680521
+        },
+        "population_equivalence": {
+          "value": 13818728.552223068,
+          "share_of_hazard_total_pct": 99.84226601226617
+        },
+        "agriculture": {
+          "value": 21276.338411479148,
+          "share_of_hazard_total_pct": 0.15372455080928252
+        },
+        "total": {
+          "value": 13840559.8191505
+        },
+        "population_equivalence_dominates": true
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3074,
+        "n_na_persons_or_dollars": 0,
+        "n_zero_persons": 158,
+        "ratio_min": 13685210.083636364,
+        "ratio_max": 13700034.604456479,
+        "ratio_median": 13699999.999999998,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.00000014,
+        "max_abs_deviation_from_13_700_000": 14789.916363636032
+      }
+    },
+    {
+      "prefix": "HWAV",
+      "hazard": "Heat Wave",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "2005-2024 (19 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 5754609.943579104,
+          "n_non_na": 3202,
+          "n_na": 30,
+          "n_zero": 140,
+          "share_of_hazard_total_pct": 0.08076231719796059
+        },
+        "population_persons": {
+          "sum": 515.7070734745593,
+          "n_non_na": 3202,
+          "n_na": 30,
+          "n_zero": 140
+        },
+        "population_equivalence": {
+          "sum": 7065186906.601494,
+          "n_non_na": 3202,
+          "n_na": 30,
+          "n_zero": 140,
+          "share_of_hazard_total_pct": 99.15543739858417
+        },
+        "agriculture": {
+          "sum": 54423558.69626856,
+          "n_non_na": 3202,
+          "n_na": 30,
+          "n_zero": 179,
+          "share_of_hazard_total_pct": 0.7638002842180729
+        },
+        "total": {
+          "sum": 7125365075.241327,
+          "n_non_na": 3202,
+          "n_na": 30,
+          "n_zero": 140
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 9.036446825262402,
+          "share_of_hazard_total_pct": 0.00013418350932552998
+        },
+        "population_persons": {
+          "value": 0.490104394375554
+        },
+        "population_equivalence": {
+          "value": 6714430.202945237,
+          "share_of_hazard_total_pct": 99.70354777430563
+        },
+        "agriculture": {
+          "value": 19955.225832331005,
+          "share_of_hazard_total_pct": 0.29631804218445
+        },
+        "total": {
+          "value": 6734394.465224434
+        },
+        "population_equivalence_dominates": true
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3062,
+        "n_na_persons_or_dollars": 30,
+        "n_zero_persons": 140,
+        "ratio_min": 13699920.898723176,
+        "ratio_max": 13700116.870413294,
+        "ratio_median": 13699999.999999996,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.000000065,
+        "max_abs_deviation_from_13_700_000": 116.87041329406202
+      }
+    },
+    {
+      "prefix": "WFIR",
+      "hazard": "Wildfire",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "2024 dataset",
+      "frequency_model": "Probability",
+      "national": {
+        "buildings": {
+          "sum": 3674507475.3289356,
+          "n_non_na": 3144,
+          "n_na": 88,
+          "n_zero": 1,
+          "share_of_hazard_total_pct": 94.35155505443589
+        },
+        "population_persons": {
+          "sum": 15.878293784051731,
+          "n_non_na": 3144,
+          "n_na": 88,
+          "n_zero": 1
+        },
+        "population_equivalence": {
+          "sum": 217532624.8415085,
+          "n_non_na": 3144,
+          "n_na": 88,
+          "n_zero": 1,
+          "share_of_hazard_total_pct": 5.585657823986932
+        },
+        "agriculture": {
+          "sum": 2445235.2423503706,
+          "n_non_na": 3144,
+          "n_na": 88,
+          "n_zero": 72,
+          "share_of_hazard_total_pct": 0.06278712157716183
+        },
+        "total": {
+          "sum": 3894485335.412795,
+          "n_non_na": 3144,
+          "n_na": 88,
+          "n_zero": 1
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 240389.7676254053,
+          "share_of_hazard_total_pct": 90.76830708590538
+        },
+        "population_persons": {
+          "value": 0.00177536428812
+        },
+        "population_equivalence": {
+          "value": 24322.49074723943,
+          "share_of_hazard_total_pct": 9.183882205334772
+        },
+        "agriculture": {
+          "value": 126.62134546435004,
+          "share_of_hazard_total_pct": 0.04781070875965185
+        },
+        "total": {
+          "value": 264838.8797181096
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3143,
+        "n_na_persons_or_dollars": 88,
+        "n_zero_persons": 1,
+        "ratio_min": 13699999.65390933,
+        "ratio_max": 13700000.008315345,
+        "ratio_median": 13699999.999999965,
+        "ratio_weighted_total_dollars_over_total_persons": 13699999.999999985,
+        "max_abs_deviation_from_13_700_000": 0.3460906706750393
+      }
+    },
+    {
+      "prefix": "HAIL",
+      "hazard": "Hail",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "1986-2023 (38 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 2518422003.617263,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 18,
+          "share_of_hazard_total_pct": 78.64146927146463
+        },
+        "population_persons": {
+          "sum": 14.524638136971458,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 19
+        },
+        "population_equivalence": {
+          "sum": 198987542.4765091,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 19,
+          "share_of_hazard_total_pct": 6.213681696155026
+        },
+        "agriculture": {
+          "sum": 485000107.42357695,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 142,
+          "share_of_hazard_total_pct": 15.144849032380346
+        },
+        "total": {
+          "sum": 3202409653.517349,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 18
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 69234.06336403947,
+          "share_of_hazard_total_pct": 37.23305845300732
+        },
+        "population_persons": {
+          "value": 0.005370933201522
+        },
+        "population_equivalence": {
+          "value": 73581.78486084977,
+          "share_of_hazard_total_pct": 39.57119896885367
+        },
+        "agriculture": {
+          "value": 43131.97943321552,
+          "share_of_hazard_total_pct": 23.19574257813899
+        },
+        "total": {
+          "value": 185947.8276581048
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3206,
+        "n_na_persons_or_dollars": 7,
+        "n_zero_persons": 19,
+        "ratio_min": 13699999.52326182,
+        "ratio_max": 13700000.470966749,
+        "ratio_median": 13699999.999999996,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.000000007,
+        "max_abs_deviation_from_13_700_000": 0.47673817910254
+      }
+    },
+    {
+      "prefix": "SWND",
+      "hazard": "Strong Wind",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "1986-2023 (38 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 1377831410.0707085,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 33,
+          "share_of_hazard_total_pct": 43.319128088470094
+        },
+        "population_persons": {
+          "sum": 118.41335386198296,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 33
+        },
+        "population_equivalence": {
+          "sum": 1622262947.9091668,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 33,
+          "share_of_hazard_total_pct": 51.00407489625299
+        },
+        "agriculture": {
+          "sum": 180559249.0289767,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 145,
+          "share_of_hazard_total_pct": 5.676797015276937
+        },
+        "total": {
+          "sum": 3180653607.0088515,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 33
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 1045576.739938753,
+          "share_of_hazard_total_pct": 18.164188686733755
+        },
+        "population_persons": {
+          "value": 0.343783103415942
+        },
+        "population_equivalence": {
+          "value": 4709828.5167984115,
+          "share_of_hazard_total_pct": 81.82107596071526
+        },
+        "agriculture": {
+          "value": 848.2042412034236,
+          "share_of_hazard_total_pct": 0.014735352550984746
+        },
+        "total": {
+          "value": 5756253.460978367
+        },
+        "population_equivalence_dominates": true
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3192,
+        "n_na_persons_or_dollars": 7,
+        "n_zero_persons": 33,
+        "ratio_min": 13699996.044067534,
+        "ratio_max": 13701860.328389829,
+        "ratio_median": 13700000.000000006,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.000000002,
+        "max_abs_deviation_from_13_700_000": 1860.3283898290247
+      }
+    },
+    {
+      "prefix": "DRGT",
+      "hazard": "Drought",
+      "modeled": {
+        "buildings": false,
+        "population": false,
+        "agriculture": true
+      },
+      "period_of_record": "2000-2025 (25 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "status": "not modeled"
+        },
+        "population_persons": {
+          "status": "not modeled"
+        },
+        "population_equivalence": {
+          "status": "not modeled"
+        },
+        "agriculture": {
+          "sum": 2678231827.063818,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 463,
+          "share_of_hazard_total_pct": 100.00000000000001
+        },
+        "total": {
+          "sum": 2678231827.0638175,
+          "n_non_na": 3225,
+          "n_na": 7,
+          "n_zero": 463
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "status": "not modeled"
+        },
+        "population_persons": {
+          "status": "not modeled"
+        },
+        "population_equivalence": {
+          "status": "not modeled"
+        },
+        "agriculture": {
+          "value": 685.8023027695349,
+          "share_of_hazard_total_pct": 99.99999999999999
+        },
+        "total": {
+          "value": 685.802302769535
+        },
+        "population_equivalence_dominates": false
+      }
+    },
+    {
+      "prefix": "LTNG",
+      "hazard": "Lightning",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "2023 dataset",
+      "frequency_model": "Probability",
+      "national": {
+        "buildings": {
+          "sum": 98828563.47509326,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 6.103367310534613
+        },
+        "population_persons": {
+          "sum": 110.97941371793593,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 0
+        },
+        "population_equivalence": {
+          "sum": 1520417967.9357224,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 93.8966326894654
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 1619246531.4108152,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 0
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 204836.0035021716,
+          "share_of_hazard_total_pct": 6.5352876341300865
+        },
+        "population_persons": {
+          "value": 0.213830028466035
+        },
+        "population_equivalence": {
+          "value": 2929471.389984685,
+          "share_of_hazard_total_pct": 93.46471236586991
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": 3134307.393486857
+        },
+        "population_equivalence_dominates": true
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3222,
+        "n_na_persons_or_dollars": 10,
+        "n_zero_persons": 0,
+        "ratio_min": 13699999.999275587,
+        "ratio_max": 13700000.001975602,
+        "ratio_median": 13700000.000000002,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.000000002,
+        "max_abs_deviation_from_13_700_000": 0.00197560153901577
+      }
+    },
+    {
+      "prefix": "TSUN",
+      "hazard": "Tsunami",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "Various (see documentation)",
+      "frequency_model": "Probability",
+      "national": {
+        "buildings": {
+          "sum": 234474991.7800109,
+          "n_non_na": 119,
+          "n_na": 3113,
+          "n_zero": 2,
+          "share_of_hazard_total_pct": 21.22278164564499
+        },
+        "population_persons": {
+          "sum": 63.52933335033518,
+          "n_non_na": 119,
+          "n_na": 3113,
+          "n_zero": 59
+        },
+        "population_equivalence": {
+          "sum": 870351866.8995922,
+          "n_non_na": 119,
+          "n_na": 3113,
+          "n_zero": 59,
+          "share_of_hazard_total_pct": 78.777218354355
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 1104826858.679603,
+          "n_non_na": 119,
+          "n_na": 3113,
+          "n_zero": 2
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": null
+        },
+        "population_persons": {
+          "value": null
+        },
+        "population_equivalence": {
+          "value": null
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": null
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 60,
+        "n_na_persons_or_dollars": 3113,
+        "n_zero_persons": 59,
+        "ratio_min": 13699999.999998704,
+        "ratio_max": 13700000.000022005,
+        "ratio_median": 13700000.0,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.0,
+        "max_abs_deviation_from_13_700_000": 2.2005289793014526e-05
+      }
+    },
+    {
+      "prefix": "ISTM",
+      "hazard": "Ice Storm",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "1946-2014 (67 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 776479382.1225325,
+          "n_non_na": 3001,
+          "n_na": 231,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 77.48103333318264
+        },
+        "population_persons": {
+          "sum": 16.472609956583053,
+          "n_non_na": 3001,
+          "n_na": 231,
+          "n_zero": 0
+        },
+        "population_equivalence": {
+          "sum": 225674756.40518802,
+          "n_non_na": 3001,
+          "n_na": 231,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 22.518966666817352
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 1002154138.5277207,
+          "n_non_na": 3001,
+          "n_na": 231,
+          "n_zero": 0
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 729740.8842907602,
+          "share_of_hazard_total_pct": 30.49083359843397
+        },
+        "population_persons": {
+          "value": 0.121428573699236
+        },
+        "population_equivalence": {
+          "value": 1663571.4596795277,
+          "share_of_hazard_total_pct": 69.50916640156602
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": 2393312.343970288
+        },
+        "population_equivalence_dominates": true
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3001,
+        "n_na_persons_or_dollars": 231,
+        "n_zero_persons": 0,
+        "ratio_min": 13699999.997115187,
+        "ratio_max": 13700000.003354575,
+        "ratio_median": 13700000.000000024,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.000000013,
+        "max_abs_deviation_from_13_700_000": 0.0033545754849910736
+      }
+    },
+    {
+      "prefix": "CFLD",
+      "hazard": "Coastal Flooding",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "Various (see documentation)",
+      "frequency_model": "Probability",
+      "national": {
+        "buildings": {
+          "sum": 921121034.6873567,
+          "n_non_na": 588,
+          "n_na": 2644,
+          "n_zero": 96,
+          "share_of_hazard_total_pct": 92.72073404153944
+        },
+        "population_persons": {
+          "sum": 5.278454930720661,
+          "n_non_na": 588,
+          "n_na": 2644,
+          "n_zero": 112
+        },
+        "population_equivalence": {
+          "sum": 72314832.06288552,
+          "n_non_na": 588,
+          "n_na": 2644,
+          "n_zero": 112,
+          "share_of_hazard_total_pct": 7.279265219730012
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 993435874.0890565,
+          "n_non_na": 588,
+          "n_na": 2644,
+          "n_zero": 96
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 24737192.299914848,
+          "share_of_hazard_total_pct": 97.69814143664617
+        },
+        "population_persons": {
+          "value": 0.042542393867918
+        },
+        "population_equivalence": {
+          "value": 582830.9470520798,
+          "share_of_hazard_total_pct": 2.3018578506560967
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": 25320023.42742216
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 476,
+        "n_na_persons_or_dollars": 2644,
+        "n_zero_persons": 112,
+        "ratio_min": 13699912.02801304,
+        "ratio_max": 13700628.507295175,
+        "ratio_median": 13700000.320542607,
+        "ratio_weighted_total_dollars_over_total_persons": 13699999.907551061,
+        "max_abs_deviation_from_13_700_000": 628.5072951745242
+      }
+    },
+    {
+      "prefix": "WNTW",
+      "hazard": "Winter Weather",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": true
+      },
+      "period_of_record": "2005-2024 (19 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 155024943.1501635,
+          "n_non_na": 3230,
+          "n_na": 2,
+          "n_zero": 123,
+          "share_of_hazard_total_pct": 28.083499044596138
+        },
+        "population_persons": {
+          "sum": 28.859158512887475,
+          "n_non_na": 3230,
+          "n_na": 2,
+          "n_zero": 123
+        },
+        "population_equivalence": {
+          "sum": 395370471.6265584,
+          "n_non_na": 3230,
+          "n_na": 2,
+          "n_zero": 123,
+          "share_of_hazard_total_pct": 71.62322421515604
+        },
+        "agriculture": {
+          "sum": 1618929.6751091145,
+          "n_non_na": 3230,
+          "n_na": 2,
+          "n_zero": 193,
+          "share_of_hazard_total_pct": 0.2932767402478948
+        },
+        "total": {
+          "sum": 552014344.4518306,
+          "n_non_na": 3230,
+          "n_na": 2,
+          "n_zero": 122
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 179388.35088606688,
+          "share_of_hazard_total_pct": 8.877756186351808
+        },
+        "population_persons": {
+          "value": 0.13439209767585
+        },
+        "population_equivalence": {
+          "value": 1841171.7381592237,
+          "share_of_hazard_total_pct": 91.11781064847682
+        },
+        "agriculture": {
+          "value": 89.57873734108382,
+          "share_of_hazard_total_pct": 0.004433165173029964
+        },
+        "total": {
+          "value": 2020649.6677825984
+        },
+        "population_equivalence_dominates": true
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3107,
+        "n_na_persons_or_dollars": 2,
+        "n_zero_persons": 123,
+        "ratio_min": 13699938.363202512,
+        "ratio_max": 13700000.965974877,
+        "ratio_median": 13699999.999999983,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.0,
+        "max_abs_deviation_from_13_700_000": 61.63679748773575
+      }
+    },
+    {
+      "prefix": "LNDS",
+      "hazard": "Landslide",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "2023 dataset",
+      "frequency_model": "Probability",
+      "national": {
+        "buildings": {
+          "sum": 359020064.9763701,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 65.9485393136325
+        },
+        "population_persons": {
+          "sum": 13.530963405947729,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 1
+        },
+        "population_equivalence": {
+          "sum": 185374198.6614837,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 1,
+          "share_of_hazard_total_pct": 34.05146068636751
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 544394263.6378537,
+          "n_non_na": 3222,
+          "n_na": 10,
+          "n_zero": 0
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": 33143.72004290155,
+          "share_of_hazard_total_pct": 99.883546128261
+        },
+        "population_persons": {
+          "value": 2.820594562e-06
+        },
+        "population_equivalence": {
+          "value": 38.6421455029941,
+          "share_of_hazard_total_pct": 0.1164538717394195
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": 33182.362188404404
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 3221,
+        "n_na_persons_or_dollars": 10,
+        "n_zero_persons": 1,
+        "ratio_min": 13699989.848812295,
+        "ratio_max": 13704961.555555556,
+        "ratio_median": 13699999.999999925,
+        "ratio_weighted_total_dollars_over_total_persons": 13699999.999999989,
+        "max_abs_deviation_from_13_700_000": 4961.5555555559695
+      }
+    },
+    {
+      "prefix": "AVLN",
+      "hazard": "Avalanche",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "1994-2023 (30 years)",
+      "frequency_model": "Annualized Frequency",
+      "national": {
+        "buildings": {
+          "sum": 289630.5584448874,
+          "n_non_na": 684,
+          "n_na": 2548,
+          "n_zero": 224,
+          "share_of_hazard_total_pct": 0.06904183908610641
+        },
+        "population_persons": {
+          "sum": 30.599301636199748,
+          "n_non_na": 684,
+          "n_na": 2548,
+          "n_zero": 0
+        },
+        "population_equivalence": {
+          "sum": 419210432.4159364,
+          "n_non_na": 684,
+          "n_na": 2548,
+          "n_zero": 0,
+          "share_of_hazard_total_pct": 99.93095816091389
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 419500062.9743813,
+          "n_non_na": 684,
+          "n_na": 2548,
+          "n_zero": 0
+        },
+        "population_equivalence_dominates": true
+      },
+      "suffolk": {
+        "buildings": {
+          "value": null
+        },
+        "population_persons": {
+          "value": null
+        },
+        "population_equivalence": {
+          "value": null
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": null
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 684,
+        "n_na_persons_or_dollars": 2548,
+        "n_zero_persons": 0,
+        "ratio_min": 13699585.366114303,
+        "ratio_max": 13700001.540053124,
+        "ratio_median": 13700000.0,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.0,
+        "max_abs_deviation_from_13_700_000": 414.63388569653034
+      }
+    },
+    {
+      "prefix": "VLCN",
+      "hazard": "Volcanic Activity",
+      "modeled": {
+        "buildings": true,
+        "population": true,
+        "agriculture": false
+      },
+      "period_of_record": "2023 dataset",
+      "frequency_model": "Probability",
+      "national": {
+        "buildings": {
+          "sum": 39006501.583928995,
+          "n_non_na": 360,
+          "n_na": 2872,
+          "n_zero": 49,
+          "share_of_hazard_total_pct": 64.71745285426267
+        },
+        "population_persons": {
+          "sum": 1.5522259812539918,
+          "n_non_na": 360,
+          "n_na": 2872,
+          "n_zero": 53
+        },
+        "population_equivalence": {
+          "sum": 21265495.943179887,
+          "n_non_na": 360,
+          "n_na": 2872,
+          "n_zero": 53,
+          "share_of_hazard_total_pct": 35.28254714573748
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "sum": 60271997.52710879,
+          "n_non_na": 360,
+          "n_na": 2872,
+          "n_zero": 49
+        },
+        "population_equivalence_dominates": false
+      },
+      "suffolk": {
+        "buildings": {
+          "value": null
+        },
+        "population_persons": {
+          "value": null
+        },
+        "population_equivalence": {
+          "value": null
+        },
+        "agriculture": {
+          "status": "not modeled"
+        },
+        "total": {
+          "value": null
+        },
+        "population_equivalence_dominates": false
+      },
+      "rate_check": {
+        "n_counties_with_positive_persons": 307,
+        "n_na_persons_or_dollars": 2872,
+        "n_zero_persons": 53,
+        "ratio_min": 13699498.060344826,
+        "ratio_max": 13701726.407168861,
+        "ratio_median": 13700000.000000002,
+        "ratio_weighted_total_dollars_over_total_persons": 13700000.000000121,
+        "max_abs_deviation_from_13_700_000": 1726.4071688614786
+      }
+    }
+  ],
+  "hazards_population_dominated_national": [
+    "Tornado",
+    "Cold Wave",
+    "Heat Wave",
+    "Strong Wind",
+    "Lightning",
+    "Tsunami",
+    "Winter Weather",
+    "Avalanche"
+  ],
+  "hazards_population_dominated_suffolk": [
+    "Cold Wave",
+    "Heat Wave",
+    "Strong Wind",
+    "Lightning",
+    "Ice Storm",
+    "Winter Weather"
+  ],
+  "hazard_sum_vs_composite": {
+    "national_sum_of_hazard_ealt": 153754543988.94775,
+    "national_composite_eal_valt": 153754543988.94775,
+    "national_gap_pct": 0.0,
+    "suffolk_sum_of_hazard_ealt": 320508679.07061934,
+    "suffolk_composite_eal_valt": 320508679.0706194,
+    "suffolk_gap_pct": -1.8596889465903547e-14,
+    "note": "Per-hazard national sums use each hazard's own non-NA counties; county sets differ by hazard, so this is an accounting check, not an exact identity."
+  },
+  "expected_annual_persons": {
+    "national": {
+      "sum": 2971.9183718057884,
+      "n_non_na": 3232,
+      "n_na": 0,
+      "n_zero": 0
+    },
+    "suffolk_persons": 2.941529848386295,
+    "by_hazard_national": [
+      {
+        "hazard": "Inland Flooding",
+        "persons": 137.12027106329302,
+        "n_na": 0
+      },
+      {
+        "hazard": "Earthquake",
+        "persons": 660.3864037000001,
+        "n_na": 0
+      },
+      {
+        "hazard": "Hurricane",
+        "persons": 56.85829064293033,
+        "n_na": 747
+      },
+      {
+        "hazard": "Tornado",
+        "persons": 501.0840368937944,
+        "n_na": 7
+      },
+      {
+        "hazard": "Cold Wave",
+        "persons": 681.1445487563415,
+        "n_na": 0
+      },
+      {
+        "hazard": "Heat Wave",
+        "persons": 515.7070734745593,
+        "n_na": 30
+      },
+      {
+        "hazard": "Wildfire",
+        "persons": 15.878293784051731,
+        "n_na": 88
+      },
+      {
+        "hazard": "Hail",
+        "persons": 14.524638136971458,
+        "n_na": 7
+      },
+      {
+        "hazard": "Strong Wind",
+        "persons": 118.41335386198296,
+        "n_na": 7
+      },
+      {
+        "hazard": "Lightning",
+        "persons": 110.97941371793593,
+        "n_na": 10
+      },
+      {
+        "hazard": "Tsunami",
+        "persons": 63.52933335033518,
+        "n_na": 3113
+      },
+      {
+        "hazard": "Ice Storm",
+        "persons": 16.472609956583053,
+        "n_na": 231
+      },
+      {
+        "hazard": "Coastal Flooding",
+        "persons": 5.278454930720661,
+        "n_na": 2644
+      },
+      {
+        "hazard": "Winter Weather",
+        "persons": 28.859158512887475,
+        "n_na": 2
+      },
+      {
+        "hazard": "Landslide",
+        "persons": 13.530963405947729,
+        "n_na": 10
+      },
+      {
+        "hazard": "Avalanche",
+        "persons": 30.599301636199748,
+        "n_na": 2548
+      },
+      {
+        "hazard": "Volcanic Activity",
+        "persons": 1.5522259812539918,
+        "n_na": 2872
+      }
+    ],
+    "by_hazard_suffolk": [
+      {
+        "hazard": "Inland Flooding",
+        "persons": 0.124477221185391
+      },
+      {
+        "hazard": "Earthquake",
+        "persons": 0.3107184
+      },
+      {
+        "hazard": "Hurricane",
+        "persons": 0.074873758009044
+      },
+      {
+        "hazard": "Tornado",
+        "persons": 0.0695644419266
+      },
+      {
+        "hazard": "Cold Wave",
+        "persons": 1.008666317680521
+      },
+      {
+        "hazard": "Heat Wave",
+        "persons": 0.490104394375554
+      },
+      {
+        "hazard": "Wildfire",
+        "persons": 0.00177536428812
+      },
+      {
+        "hazard": "Hail",
+        "persons": 0.005370933201522
+      },
+      {
+        "hazard": "Strong Wind",
+        "persons": 0.343783103415942
+      },
+      {
+        "hazard": "Lightning",
+        "persons": 0.213830028466035
+      },
+      {
+        "hazard": "Tsunami",
+        "persons": null
+      },
+      {
+        "hazard": "Ice Storm",
+        "persons": 0.121428573699236
+      },
+      {
+        "hazard": "Coastal Flooding",
+        "persons": 0.042542393867918
+      },
+      {
+        "hazard": "Winter Weather",
+        "persons": 0.13439209767585
+      },
+      {
+        "hazard": "Landslide",
+        "persons": 2.820594562e-06
+      },
+      {
+        "hazard": "Avalanche",
+        "persons": null
+      },
+      {
+        "hazard": "Volcanic Activity",
+        "persons": null
+      }
+    ],
+    "terminology_note": "EAL_VALP / <HAZ>_EALP are FEMA's expected annual population loss in person units (fatality-equivalent units as modeled by FEMA; the supplied data dictionary names the field but does not state an injury-to-fatality conversion). They are reported here as population-equivalent persons, not as a verified count of deaths."
+  },
+  "cooccurrence": {
+    "threshold_share_of_county_eal": 0.25,
+    "n_counties_positive_total_eal": 3232,
+    "n_counties_na_or_zero_total_eal": 0,
+    "distribution_n_hazards_at_or_above_threshold": {
+      "0": 46,
+      "1": 2341,
+      "2": 836,
+      "3": 9
+    },
+    "n_counties_2plus": 845,
+    "n_counties_3plus": 9,
+    "share_counties_2plus_pct": 26.144801980198018,
+    "median_na_hazard_shares_per_county": 4.0,
+    "caveat": "NA hazard shares are counted as 'not observed above threshold', so counts are lower bounds where hazard data are missing; median NA shares per county reported above.",
+    "top_codominant_pairs": [
+      {
+        "pair": [
+          "CWAV",
+          "IFLD"
+        ],
+        "n_counties": 197
+      },
+      {
+        "pair": [
+          "HRCN",
+          "IFLD"
+        ],
+        "n_counties": 136
+      },
+      {
+        "pair": [
+          "IFLD",
+          "TRND"
+        ],
+        "n_counties": 122
+      },
+      {
+        "pair": [
+          "ERQK",
+          "IFLD"
+        ],
+        "n_counties": 109
+      },
+      {
+        "pair": [
+          "IFLD",
+          "WFIR"
+        ],
+        "n_counties": 74
+      },
+      {
+        "pair": [
+          "DRGT",
+          "IFLD"
+        ],
+        "n_counties": 48
+      },
+      {
+        "pair": [
+          "ERQK",
+          "HRCN"
+        ],
+        "n_counties": 33
+      },
+      {
+        "pair": [
+          "HAIL",
+          "IFLD"
+        ],
+        "n_counties": 19
+      },
+      {
+        "pair": [
+          "HWAV",
+          "IFLD"
+        ],
+        "n_counties": 19
+      },
+      {
+        "pair": [
+          "AVLN",
+          "IFLD"
+        ],
+        "n_counties": 16
+      }
+    ],
+    "suffolk": {
+      "n_hazards_at_or_above_threshold": 1,
+      "hazards_at_or_above_threshold": [
+        {
+          "prefix": "IFLD",
+          "share_pct": 60.323302065504535
+        }
+      ],
+      "top_hazard_shares_pct": [
+        {
+          "prefix": "IFLD",
+          "share_pct": 60.323302065504535
+        },
+        {
+          "prefix": "HRCN",
+          "share_pct": 13.32905111018117
+        },
+        {
+          "prefix": "CFLD",
+          "share_pct": 7.899949386969101
+        },
+        {
+          "prefix": "ERQK",
+          "share_pct": 6.604731099787226
+        },
+        {
+          "prefix": "CWAV",
+          "share_pct": 4.3183104617584895
+        },
+        {
+          "prefix": "HWAV",
+          "share_pct": 2.1011582228450694
+        }
+      ]
+    }
+  },
+  "correlations": {
+    "hazards": [
+      "IFLD",
+      "CFLD",
+      "HRCN",
+      "TRND",
+      "WFIR"
+    ],
+    "pearson_raw_eal": {
+      "IFLD": {
+        "IFLD": 1.0,
+        "CFLD": 0.16787079146417977,
+        "HRCN": 0.1898695139088558,
+        "TRND": 0.39514539995423387,
+        "WFIR": 0.5158133406076729
+      },
+      "CFLD": {
+        "IFLD": 0.16787079146417977,
+        "CFLD": 1.0,
+        "HRCN": 0.41558139671669436,
+        "TRND": 0.041128390817941424,
+        "WFIR": 0.0221192335953724
+      },
+      "HRCN": {
+        "IFLD": 0.1898695139088558,
+        "CFLD": 0.41558139671669436,
+        "HRCN": 1.0,
+        "TRND": 0.22801173661048396,
+        "WFIR": 0.01180706176338092
+      },
+      "TRND": {
+        "IFLD": 0.39514539995423387,
+        "CFLD": 0.041128390817941424,
+        "HRCN": 0.22801173661048396,
+        "TRND": 1.0,
+        "WFIR": 0.004742427422137833
+      },
+      "WFIR": {
+        "IFLD": 0.5158133406076729,
+        "CFLD": 0.0221192335953724,
+        "HRCN": 0.01180706176338092,
+        "TRND": 0.004742427422137833,
+        "WFIR": 1.0
+      }
+    },
+    "spearman_raw_eal": {
+      "IFLD": {
+        "IFLD": 1.0,
+        "CFLD": 0.47031648192010855,
+        "HRCN": 0.21714790522553928,
+        "TRND": 0.5425712859219245,
+        "WFIR": 0.1574647511926611
+      },
+      "CFLD": {
+        "IFLD": 0.47031648192010855,
+        "CFLD": 1.0,
+        "HRCN": 0.40257637377564165,
+        "TRND": 0.3689599330061289,
+        "WFIR": 0.2726455883787423
+      },
+      "HRCN": {
+        "IFLD": 0.21714790522553928,
+        "CFLD": 0.40257637377564165,
+        "HRCN": 1.0,
+        "TRND": 0.034992754488745004,
+        "WFIR": 0.12570823907175122
+      },
+      "TRND": {
+        "IFLD": 0.5425712859219245,
+        "CFLD": 0.3689599330061289,
+        "HRCN": 0.034992754488745004,
+        "TRND": 1.0,
+        "WFIR": -0.043193969178870015
+      },
+      "WFIR": {
+        "IFLD": 0.1574647511926611,
+        "CFLD": 0.2726455883787423,
+        "HRCN": 0.12570823907175122,
+        "TRND": -0.043193969178870015,
+        "WFIR": 1.0
+      }
+    },
+    "pearson_log10_positive_eal": {
+      "IFLD": {
+        "IFLD": 1.0,
+        "CFLD": 0.36169202822497015,
+        "HRCN": 0.2486543355528493,
+        "TRND": 0.5169671514363823,
+        "WFIR": 0.22377649979311193
+      },
+      "CFLD": {
+        "IFLD": 0.36169202822497015,
+        "CFLD": 1.0,
+        "HRCN": 0.4730904241641345,
+        "TRND": 0.2758747669947959,
+        "WFIR": 0.31480989649642305
+      },
+      "HRCN": {
+        "IFLD": 0.2486543355528493,
+        "CFLD": 0.4730904241641345,
+        "HRCN": 1.0,
+        "TRND": 0.017247773546676604,
+        "WFIR": 0.24373689036868054
+      },
+      "TRND": {
+        "IFLD": 0.5169671514363823,
+        "CFLD": 0.2758747669947959,
+        "HRCN": 0.017247773546676604,
+        "TRND": 1.0,
+        "WFIR": -0.0683926709534742
+      },
+      "WFIR": {
+        "IFLD": 0.22377649979311193,
+        "CFLD": 0.31480989649642305,
+        "HRCN": 0.24373689036868054,
+        "TRND": -0.0683926709534742,
+        "WFIR": 1.0
+      }
+    },
+    "n_pairwise_complete": {
+      "IFLD": {
+        "IFLD": 3232,
+        "CFLD": 588,
+        "HRCN": 2485,
+        "TRND": 3225,
+        "WFIR": 3144
+      },
+      "CFLD": {
+        "IFLD": 588,
+        "CFLD": 588,
+        "HRCN": 509,
+        "TRND": 581,
+        "WFIR": 500
+      },
+      "HRCN": {
+        "IFLD": 2485,
+        "CFLD": 509,
+        "HRCN": 2485,
+        "TRND": 2478,
+        "WFIR": 2397
+      },
+      "TRND": {
+        "IFLD": 3225,
+        "CFLD": 581,
+        "HRCN": 2478,
+        "TRND": 3225,
+        "WFIR": 3144
+      },
+      "WFIR": {
+        "IFLD": 3144,
+        "CFLD": 500,
+        "HRCN": 2397,
+        "TRND": 3144,
+        "WFIR": 3144
+      }
+    },
+    "n_na_per_hazard": {
+      "IFLD": 0,
+      "CFLD": 2644,
+      "HRCN": 747,
+      "TRND": 7,
+      "WFIR": 88
+    },
+    "n_zero_per_hazard": {
+      "IFLD": 4,
+      "CFLD": 96,
+      "HRCN": 167,
+      "TRND": 0,
+      "WFIR": 1
+    },
+    "note": "County-level ecological correlation of modeled EALs. It reflects shared exposure (population/building value) and geography as much as shared events; it is NOT evidence that the same event's losses were counted twice, nor proof they were not."
+  },
+  "flood_family": {
+    "combined_flood_convention": "Defined for all 3,232 records: inland EAL published for all 3,232; coastal EAL published for 588 (500 scored + 88 territory counties); 2,644 coastal Not Applicable counties are inland-only, labelled as such. The 88 territory counties lack SOVI_SCORE/RESL_SCORE/RISK_SCORE only -- their flood EAL is published, so they are included with an extra-caution caveat. National combined flood EAL is not a lower bound. Scored-universe figures are a secondary robustness check only.",
+    "n_all_records": 3232,
+    "n_inland_published": 3232,
+    "n_coastal_published": 588,
+    "n_coastal_published_scored": 500,
+    "n_coastal_published_territory_no_score": 88,
+    "n_coastal_not_applicable_inland_only": 2644,
+    "n_counties_both_flood_hazards_observed": 588,
+    "both_observed_subset_ifld_plus_cfld_usd": 28241624972.531746,
+    "national_combined_flood_eal_usd_per_year": 66265482991.511024,
+    "national_combined_share_of_national_eal_pct": 43.098227390453154,
+    "national_total_eal_usd_per_year": 153754543988.94775,
+    "median_county_flood_share_pct_all_3232": 42.07690477632977,
+    "combined_flood_split_bpa_pct_all_3232": {
+      "buildings_pct": 96.40573618451334,
+      "population_equivalence_pct": 2.94401015062384,
+      "agriculture_pct": 0.6502536537880698
+    },
+    "suffolk_ifld": 193341418.62192827,
+    "suffolk_cfld": 25320023.42742216,
+    "robustness_scored_universe_only": {
+      "n_scored_counties": 3144,
+      "n_scored_coastal_published": 500,
+      "n_scored_coastal_not_applicable": 2644,
+      "national_combined_scored_universe_usd_per_year": 65929980628.106735,
+      "national_combined_share_of_scored_eal_pct": 43.93012263426364,
+      "median_county_flood_share_pct_scored_universe": 42.74318922427705,
+      "suffolk_combined_rank_of_scored": 33
+    },
+    "suffolk_combined": 218661442.04935044,
+    "suffolk_combined_share_pct": 68.22325145247365,
+    "suffolk_combined_rank_of_3232": 33
+  }
+}

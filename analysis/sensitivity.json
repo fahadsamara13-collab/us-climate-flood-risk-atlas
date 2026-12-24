@@ -1,0 +1,1477 @@
+{
+  "metadata": {
+    "source": "FEMA National Risk Index v1.20 (December 2025), county table",
+    "source_file": "data/NRI_Table_Counties.csv",
+    "source_sha256": "f6640493f6225f2bee7484c698878807299a0081a1aa163f11695f048e94ab50",
+    "rows": 3232,
+    "scored_counties": 3144,
+    "insufficient_data_counties": 88,
+    "generated_by": "analysis/sensitivity_analysis.py",
+    "na_policy": "Pairwise-complete; missing never ranked as zero. Combined flood (flood_eal_fema_consistent, estimand A) is defined for all 3,232 records: inland EAL published for all 3,232, coastal EAL published for 588 (500 scored + 88 territory), and 2,644 coastal 'Not Applicable' counties contribute inland only, labelled. The 88 territory counties lack SOVI/RESL/RISK_SCORE only; their flood EAL is published and included. RISK_SPCTL unused.",
+    "rank_convention": "Descending, rank 1 = highest, ties = minimum rank.",
+    "attribution": "This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).",
+    "verification": {
+      "hazard_eal_sum_vs_eal_valt_max_abs_diff_usd": 9.5367431640625e-07,
+      "component_sum_vs_eal_valt_max_abs_diff_usd": 10.060578227043152,
+      "risk_value_identity_max_relative_deviation": 8.173414672219994e-16,
+      "implied_vsl_median_usd": 13699999.999693375
+    }
+  },
+  "views": {
+    "composite_score": {
+      "label": "Composite risk score (FEMA RISK_SCORE, national percentile)",
+      "n": 3144,
+      "n_missing": 88,
+      "suffolk_value": 97.32824427480915,
+      "suffolk_rank": 85,
+      "suffolk_percentile_of_universe": 97.33,
+      "top100_threshold_value": 96.85114503816794,
+      "n_tied_at_top100_threshold": 1,
+      "median": 50.01590330788804
+    },
+    "eal_total": {
+      "label": "Total EAL, all hazards (FEMA EAL_VALT, $/yr)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 320508679.0706194,
+      "suffolk_rank": 68,
+      "suffolk_percentile_of_universe": 97.93,
+      "top100_threshold_value": 262366896.15587717,
+      "n_tied_at_top100_threshold": 1,
+      "median": 14761174.516194763
+    },
+    "eal_per_capita": {
+      "label": "Total EAL per resident (EAL_VALT / POPULATION, $/person/yr)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 210.1738980075132,
+      "suffolk_rank": 3129,
+      "suffolk_percentile_of_universe": 3.22,
+      "top100_threshold_value": 2197.962439200006,
+      "n_tied_at_top100_threshold": 1,
+      "median": 563.6008540691621
+    },
+    "eal_loss_rate_total": {
+      "label": "Total EAL per $1B building value (EAL_VALT / BUILDVALUE)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 817857.3296357656,
+      "suffolk_rank": 3201,
+      "suffolk_percentile_of_universe": 0.99,
+      "top100_threshold_value": 6872724.4974634675,
+      "n_tied_at_top100_threshold": 1,
+      "median": 2319087.863702355
+    },
+    "building_loss_rate": {
+      "label": "Building EAL per $1B building value (EAL_VALB / BUILDVALUE)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 708036.1062776236,
+      "suffolk_rank": 3110,
+      "suffolk_percentile_of_universe": 3.81,
+      "top100_threshold_value": 4361995.6195880035,
+      "n_tied_at_top100_threshold": 1,
+      "median": 1342970.3454287122
+    },
+    "flood_eal_fema_consistent": {
+      "label": "Combined flood EAL (inland + coastal where published; inland only where coastal is Not Applicable), all 3,232 records ($/yr)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 218661442.04935044,
+      "suffolk_rank": 33,
+      "suffolk_percentile_of_universe": 99.01,
+      "top100_threshold_value": 115463624.17924184,
+      "n_tied_at_top100_threshold": 1,
+      "median": 5877347.4930514805
+    },
+    "flood_eal_complete_case": {
+      "label": "Flood EAL inland+coastal, complete-case only ($/yr)",
+      "n": 588,
+      "n_missing": 2644,
+      "suffolk_value": 218661442.04935044,
+      "suffolk_rank": 21,
+      "suffolk_percentile_of_universe": 96.6,
+      "top100_threshold_value": 68887314.02478288,
+      "n_tied_at_top100_threshold": 1,
+      "median": 10134972.561979897
+    },
+    "inland_flood_eal": {
+      "label": "Inland flood EAL only (FEMA IFLD_EALT, $/yr)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 193341418.62192827,
+      "suffolk_rank": 40,
+      "suffolk_percentile_of_universe": 98.79,
+      "top100_threshold_value": 110633481.72291037,
+      "n_tied_at_top100_threshold": 1,
+      "median": 5794138.222080635
+    },
+    "coastal_flood_eal": {
+      "label": "Coastal flood EAL only (FEMA CFLD_EALT, $/yr)",
+      "n": 588,
+      "n_missing": 2644,
+      "suffolk_value": 25320023.42742216,
+      "suffolk_rank": 4,
+      "suffolk_percentile_of_universe": 99.49,
+      "top100_threshold_value": 2281283.8133432926,
+      "n_tied_at_top100_threshold": 1,
+      "median": 43390.853089055
+    },
+    "buildings_only_eal": {
+      "label": "Buildings-only EAL (FEMA EAL_VALB, $/yr)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 277471031.84660614,
+      "suffolk_rank": 51,
+      "suffolk_percentile_of_universe": 98.45,
+      "top100_threshold_value": 186434344.78559476,
+      "n_tied_at_top100_threshold": 1,
+      "median": 9115513.257454962
+    },
+    "non_population_eal_vsl0": {
+      "label": "EAL with population equivalence removed (VSL = $0)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 280209719.65018713,
+      "suffolk_rank": 50,
+      "suffolk_percentile_of_universe": 98.48,
+      "top100_threshold_value": 195108819.14391246,
+      "n_tied_at_top100_threshold": 1,
+      "median": 10370398.929931724
+    },
+    "eal_vsl_half": {
+      "label": "EAL at half the VSL ($6.85M per fatality-equivalent)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 300359199.11163324,
+      "suffolk_rank": 58,
+      "suffolk_percentile_of_universe": 98.24,
+      "top100_threshold_value": 228849174.79599696,
+      "n_tied_at_top100_threshold": 1,
+      "median": 12808010.00834549
+    },
+    "eal_vsl_double": {
+      "label": "EAL at double the VSL ($27.4M per fatality-equivalent)",
+      "n": 3232,
+      "n_missing": 0,
+      "suffolk_value": 360807637.4959716,
+      "suffolk_rank": 79,
+      "suffolk_percentile_of_universe": 97.59,
+      "top100_threshold_value": 319800118.7680904,
+      "n_tied_at_top100_threshold": 1,
+      "median": 18810689.585565113
+    }
+  },
+  "pairwise": {
+    "composite_score__vs__eal_total": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.9632,
+      "kendall_tau_b": 0.8388,
+      "top100_overlap_natural_universes": 91,
+      "top100_jaccard_natural": 0.8349,
+      "top100_overlap_common_scored_universe": 91,
+      "median_abs_rank_shift_pairwise": 137.0,
+      "p90_abs_rank_shift_pairwise": 422.0,
+      "share_moving_more_than_500_ranks": 0.0531,
+      "max_abs_rank_shift": 898
+    },
+    "composite_score__vs__eal_per_capita": {
+      "n_pairwise": 3144,
+      "spearman_rho": -0.232,
+      "kendall_tau_b": -0.1586,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 1,
+      "median_abs_rank_shift_pairwise": 1024.0,
+      "p90_abs_rank_shift_pairwise": 2405.0,
+      "share_moving_more_than_500_ranks": 0.7217,
+      "max_abs_rank_shift": 3112
+    },
+    "composite_score__vs__eal_loss_rate_total": {
+      "n_pairwise": 3144,
+      "spearman_rho": -0.0534,
+      "kendall_tau_b": -0.0367,
+      "top100_overlap_natural_universes": 2,
+      "top100_jaccard_natural": 0.0101,
+      "top100_overlap_common_scored_universe": 2,
+      "median_abs_rank_shift_pairwise": 977.5,
+      "p90_abs_rank_shift_pairwise": 2202.7000000000003,
+      "share_moving_more_than_500_ranks": 0.7112,
+      "max_abs_rank_shift": 3060
+    },
+    "composite_score__vs__building_loss_rate": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.1086,
+      "kendall_tau_b": 0.0728,
+      "top100_overlap_natural_universes": 3,
+      "top100_jaccard_natural": 0.0152,
+      "top100_overlap_common_scored_universe": 12,
+      "median_abs_rank_shift_pairwise": 852.0,
+      "p90_abs_rank_shift_pairwise": 2032.7000000000003,
+      "share_moving_more_than_500_ranks": 0.6743,
+      "max_abs_rank_shift": 3060
+    },
+    "composite_score__vs__flood_eal_fema_consistent": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.869,
+      "kendall_tau_b": 0.694,
+      "top100_overlap_natural_universes": 74,
+      "top100_jaccard_natural": 0.5873,
+      "top100_overlap_common_scored_universe": 74,
+      "median_abs_rank_shift_pairwise": 250.5,
+      "p90_abs_rank_shift_pairwise": 749.7000000000003,
+      "share_moving_more_than_500_ranks": 0.2424,
+      "max_abs_rank_shift": 3056
+    },
+    "composite_score__vs__flood_eal_complete_case": {
+      "n_pairwise": 500,
+      "spearman_rho": 0.8874,
+      "kendall_tau_b": 0.7105,
+      "top100_overlap_natural_universes": 58,
+      "top100_jaccard_natural": 0.4085,
+      "top100_overlap_common_scored_universe": 58,
+      "median_abs_rank_shift_pairwise": 47.0,
+      "p90_abs_rank_shift_pairwise": 107.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 439
+    },
+    "composite_score__vs__inland_flood_eal": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.8637,
+      "kendall_tau_b": 0.6879,
+      "top100_overlap_natural_universes": 74,
+      "top100_jaccard_natural": 0.5873,
+      "top100_overlap_common_scored_universe": 74,
+      "median_abs_rank_shift_pairwise": 255.5,
+      "p90_abs_rank_shift_pairwise": 770.4000000000005,
+      "share_moving_more_than_500_ranks": 0.2522,
+      "max_abs_rank_shift": 3056
+    },
+    "composite_score__vs__coastal_flood_eal": {
+      "n_pairwise": 500,
+      "spearman_rho": 0.4889,
+      "kendall_tau_b": 0.3374,
+      "top100_overlap_natural_universes": 35,
+      "top100_jaccard_natural": 0.2121,
+      "top100_overlap_common_scored_universe": 35,
+      "median_abs_rank_shift_pairwise": 91.0,
+      "p90_abs_rank_shift_pairwise": 239.10000000000002,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 407
+    },
+    "composite_score__vs__buildings_only_eal": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.9256,
+      "kendall_tau_b": 0.7748,
+      "top100_overlap_natural_universes": 86,
+      "top100_jaccard_natural": 0.7544,
+      "top100_overlap_common_scored_universe": 86,
+      "median_abs_rank_shift_pairwise": 173.0,
+      "p90_abs_rank_shift_pairwise": 569.0,
+      "share_moving_more_than_500_ranks": 0.1358,
+      "max_abs_rank_shift": 2283
+    },
+    "composite_score__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.9294,
+      "kendall_tau_b": 0.7821,
+      "top100_overlap_natural_universes": 87,
+      "top100_jaccard_natural": 0.7699,
+      "top100_overlap_common_scored_universe": 87,
+      "median_abs_rank_shift_pairwise": 166.0,
+      "p90_abs_rank_shift_pairwise": 557.7000000000003,
+      "share_moving_more_than_500_ranks": 0.1317,
+      "max_abs_rank_shift": 2304
+    },
+    "composite_score__vs__eal_vsl_half": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.9557,
+      "kendall_tau_b": 0.8245,
+      "top100_overlap_natural_universes": 90,
+      "top100_jaccard_natural": 0.8182,
+      "top100_overlap_common_scored_universe": 91,
+      "median_abs_rank_shift_pairwise": 141.0,
+      "p90_abs_rank_shift_pairwise": 450.7000000000003,
+      "share_moving_more_than_500_ranks": 0.0747,
+      "max_abs_rank_shift": 1211
+    },
+    "composite_score__vs__eal_vsl_double": {
+      "n_pairwise": 3144,
+      "spearman_rho": 0.9621,
+      "kendall_tau_b": 0.8355,
+      "top100_overlap_natural_universes": 88,
+      "top100_jaccard_natural": 0.7857,
+      "top100_overlap_common_scored_universe": 88,
+      "median_abs_rank_shift_pairwise": 138.0,
+      "p90_abs_rank_shift_pairwise": 415.7000000000003,
+      "share_moving_more_than_500_ranks": 0.0604,
+      "max_abs_rank_shift": 982
+    },
+    "eal_total__vs__eal_per_capita": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.2327,
+      "kendall_tau_b": -0.1583,
+      "top100_overlap_natural_universes": 0,
+      "top100_jaccard_natural": 0.0,
+      "top100_overlap_common_scored_universe": 0,
+      "median_abs_rank_shift_pairwise": 1049.5,
+      "p90_abs_rank_shift_pairwise": 2474.9,
+      "share_moving_more_than_500_ranks": 0.7339,
+      "max_abs_rank_shift": 3191
+    },
+    "eal_total__vs__eal_loss_rate_total": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.0849,
+      "kendall_tau_b": -0.0573,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 1,
+      "median_abs_rank_shift_pairwise": 1039.0,
+      "p90_abs_rank_shift_pairwise": 2271.0,
+      "share_moving_more_than_500_ranks": 0.7373,
+      "max_abs_rank_shift": 3145
+    },
+    "eal_total__vs__building_loss_rate": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.0774,
+      "kendall_tau_b": 0.0514,
+      "top100_overlap_natural_universes": 2,
+      "top100_jaccard_natural": 0.0101,
+      "top100_overlap_common_scored_universe": 10,
+      "median_abs_rank_shift_pairwise": 894.5,
+      "p90_abs_rank_shift_pairwise": 2123.9,
+      "share_moving_more_than_500_ranks": 0.6937,
+      "max_abs_rank_shift": 3145
+    },
+    "eal_total__vs__flood_eal_fema_consistent": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8849,
+      "kendall_tau_b": 0.7241,
+      "top100_overlap_natural_universes": 76,
+      "top100_jaccard_natural": 0.6129,
+      "top100_overlap_common_scored_universe": 77,
+      "median_abs_rank_shift_pairwise": 208.5,
+      "p90_abs_rank_shift_pairwise": 703.0,
+      "share_moving_more_than_500_ranks": 0.1977,
+      "max_abs_rank_shift": 3174
+    },
+    "eal_total__vs__flood_eal_complete_case": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.8743,
+      "kendall_tau_b": 0.7027,
+      "top100_overlap_natural_universes": 60,
+      "top100_jaccard_natural": 0.4286,
+      "top100_overlap_common_scored_universe": 61,
+      "median_abs_rank_shift_pairwise": 56.5,
+      "p90_abs_rank_shift_pairwise": 131.0,
+      "share_moving_more_than_500_ranks": 0.0017,
+      "max_abs_rank_shift": 546
+    },
+    "eal_total__vs__inland_flood_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8798,
+      "kendall_tau_b": 0.7175,
+      "top100_overlap_natural_universes": 75,
+      "top100_jaccard_natural": 0.6,
+      "top100_overlap_common_scored_universe": 76,
+      "median_abs_rank_shift_pairwise": 215.0,
+      "p90_abs_rank_shift_pairwise": 725.0,
+      "share_moving_more_than_500_ranks": 0.2061,
+      "max_abs_rank_shift": 3173
+    },
+    "eal_total__vs__coastal_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.4873,
+      "kendall_tau_b": 0.3389,
+      "top100_overlap_natural_universes": 31,
+      "top100_jaccard_natural": 0.1834,
+      "top100_overlap_common_scored_universe": 32,
+      "median_abs_rank_shift_pairwise": 104.5,
+      "p90_abs_rank_shift_pairwise": 283.30000000000007,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 477
+    },
+    "eal_total__vs__buildings_only_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9631,
+      "kendall_tau_b": 0.8481,
+      "top100_overlap_natural_universes": 89,
+      "top100_jaccard_natural": 0.8018,
+      "top100_overlap_common_scored_universe": 89,
+      "median_abs_rank_shift_pairwise": 123.0,
+      "p90_abs_rank_shift_pairwise": 390.0,
+      "share_moving_more_than_500_ranks": 0.047,
+      "max_abs_rank_shift": 2391
+    },
+    "eal_total__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9749,
+      "kendall_tau_b": 0.8783,
+      "top100_overlap_natural_universes": 90,
+      "top100_jaccard_natural": 0.8182,
+      "top100_overlap_common_scored_universe": 90,
+      "median_abs_rank_shift_pairwise": 101.0,
+      "p90_abs_rank_shift_pairwise": 295.0,
+      "share_moving_more_than_500_ranks": 0.0322,
+      "max_abs_rank_shift": 1879
+    },
+    "eal_total__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9961,
+      "kendall_tau_b": 0.9512,
+      "top100_overlap_natural_universes": 94,
+      "top100_jaccard_natural": 0.8868,
+      "top100_overlap_common_scored_universe": 95,
+      "median_abs_rank_shift_pairwise": 41.0,
+      "p90_abs_rank_shift_pairwise": 122.90000000000009,
+      "share_moving_more_than_500_ranks": 0.0012,
+      "max_abs_rank_shift": 633
+    },
+    "eal_total__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9943,
+      "kendall_tau_b": 0.9379,
+      "top100_overlap_natural_universes": 96,
+      "top100_jaccard_natural": 0.9231,
+      "top100_overlap_common_scored_universe": 95,
+      "median_abs_rank_shift_pairwise": 53.0,
+      "p90_abs_rank_shift_pairwise": 160.0,
+      "share_moving_more_than_500_ranks": 0.0006,
+      "max_abs_rank_shift": 529
+    },
+    "eal_per_capita__vs__eal_loss_rate_total": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.825,
+      "kendall_tau_b": 0.6429,
+      "top100_overlap_natural_universes": 51,
+      "top100_jaccard_natural": 0.3423,
+      "top100_overlap_common_scored_universe": 57,
+      "median_abs_rank_shift_pairwise": 300.5,
+      "p90_abs_rank_shift_pairwise": 881.9000000000001,
+      "share_moving_more_than_500_ranks": 0.3075,
+      "max_abs_rank_shift": 3006
+    },
+    "eal_per_capita__vs__building_loss_rate": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.5953,
+      "kendall_tau_b": 0.4378,
+      "top100_overlap_natural_universes": 14,
+      "top100_jaccard_natural": 0.0753,
+      "top100_overlap_common_scored_universe": 16,
+      "median_abs_rank_shift_pairwise": 495.5,
+      "p90_abs_rank_shift_pairwise": 1336.8000000000002,
+      "share_moving_more_than_500_ranks": 0.4957,
+      "max_abs_rank_shift": 3128
+    },
+    "eal_per_capita__vs__flood_eal_fema_consistent": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.4264,
+      "kendall_tau_b": -0.2968,
+      "top100_overlap_natural_universes": 0,
+      "top100_jaccard_natural": 0.0,
+      "top100_overlap_common_scored_universe": 0,
+      "median_abs_rank_shift_pairwise": 1206.5,
+      "p90_abs_rank_shift_pairwise": 2631.9,
+      "share_moving_more_than_500_ranks": 0.7778,
+      "max_abs_rank_shift": 3224
+    },
+    "eal_per_capita__vs__flood_eal_complete_case": {
+      "n_pairwise": 588,
+      "spearman_rho": -0.3289,
+      "kendall_tau_b": -0.2203,
+      "top100_overlap_natural_universes": 0,
+      "top100_jaccard_natural": 0.0,
+      "top100_overlap_common_scored_universe": 0,
+      "median_abs_rank_shift_pairwise": 231.0,
+      "p90_abs_rank_shift_pairwise": 444.30000000000007,
+      "share_moving_more_than_500_ranks": 0.0612,
+      "max_abs_rank_shift": 583
+    },
+    "eal_per_capita__vs__inland_flood_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.4305,
+      "kendall_tau_b": -0.2996,
+      "top100_overlap_natural_universes": 0,
+      "top100_jaccard_natural": 0.0,
+      "top100_overlap_common_scored_universe": 0,
+      "median_abs_rank_shift_pairwise": 1206.5,
+      "p90_abs_rank_shift_pairwise": 2631.0,
+      "share_moving_more_than_500_ranks": 0.7785,
+      "max_abs_rank_shift": 3224
+    },
+    "eal_per_capita__vs__coastal_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": -0.0533,
+      "kendall_tau_b": -0.0379,
+      "top100_overlap_natural_universes": 2,
+      "top100_jaccard_natural": 0.0101,
+      "top100_overlap_common_scored_universe": 3,
+      "median_abs_rank_shift_pairwise": 173.5,
+      "p90_abs_rank_shift_pairwise": 405.0,
+      "share_moving_more_than_500_ranks": 0.0085,
+      "max_abs_rank_shift": 545
+    },
+    "eal_per_capita__vs__buildings_only_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.3237,
+      "kendall_tau_b": -0.224,
+      "top100_overlap_natural_universes": 0,
+      "top100_jaccard_natural": 0.0,
+      "top100_overlap_common_scored_universe": 0,
+      "median_abs_rank_shift_pairwise": 1086.5,
+      "p90_abs_rank_shift_pairwise": 2578.6000000000004,
+      "share_moving_more_than_500_ranks": 0.7413,
+      "max_abs_rank_shift": 3210
+    },
+    "eal_per_capita__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.2564,
+      "kendall_tau_b": -0.1752,
+      "top100_overlap_natural_universes": 0,
+      "top100_jaccard_natural": 0.0,
+      "top100_overlap_common_scored_universe": 0,
+      "median_abs_rank_shift_pairwise": 1083.0,
+      "p90_abs_rank_shift_pairwise": 2493.9,
+      "share_moving_more_than_500_ranks": 0.7407,
+      "max_abs_rank_shift": 3195
+    },
+    "eal_per_capita__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.2423,
+      "kendall_tau_b": -0.1651,
+      "top100_overlap_natural_universes": 0,
+      "top100_jaccard_natural": 0.0,
+      "top100_overlap_common_scored_universe": 0,
+      "median_abs_rank_shift_pairwise": 1058.0,
+      "p90_abs_rank_shift_pairwise": 2481.5000000000005,
+      "share_moving_more_than_500_ranks": 0.7339,
+      "max_abs_rank_shift": 3191
+    },
+    "eal_per_capita__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.2221,
+      "kendall_tau_b": -0.1508,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 1,
+      "median_abs_rank_shift_pairwise": 1042.0,
+      "p90_abs_rank_shift_pairwise": 2482.9,
+      "share_moving_more_than_500_ranks": 0.7339,
+      "max_abs_rank_shift": 3191
+    },
+    "eal_loss_rate_total__vs__building_loss_rate": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.7837,
+      "kendall_tau_b": 0.6122,
+      "top100_overlap_natural_universes": 35,
+      "top100_jaccard_natural": 0.2121,
+      "top100_overlap_common_scored_universe": 26,
+      "median_abs_rank_shift_pairwise": 311.5,
+      "p90_abs_rank_shift_pairwise": 956.8000000000002,
+      "share_moving_more_than_500_ranks": 0.3261,
+      "max_abs_rank_shift": 3206
+    },
+    "eal_loss_rate_total__vs__flood_eal_fema_consistent": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.3303,
+      "kendall_tau_b": -0.2272,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 1,
+      "median_abs_rank_shift_pairwise": 1154.0,
+      "p90_abs_rank_shift_pairwise": 2519.0,
+      "share_moving_more_than_500_ranks": 0.7754,
+      "max_abs_rank_shift": 3217
+    },
+    "eal_loss_rate_total__vs__flood_eal_complete_case": {
+      "n_pairwise": 588,
+      "spearman_rho": -0.3293,
+      "kendall_tau_b": -0.2213,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 1,
+      "median_abs_rank_shift_pairwise": 222.0,
+      "p90_abs_rank_shift_pairwise": 441.30000000000007,
+      "share_moving_more_than_500_ranks": 0.0357,
+      "max_abs_rank_shift": 577
+    },
+    "eal_loss_rate_total__vs__inland_flood_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.3356,
+      "kendall_tau_b": -0.2307,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 1,
+      "median_abs_rank_shift_pairwise": 1161.0,
+      "p90_abs_rank_shift_pairwise": 2520.9,
+      "share_moving_more_than_500_ranks": 0.7748,
+      "max_abs_rank_shift": 3217
+    },
+    "eal_loss_rate_total__vs__coastal_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": -0.0801,
+      "kendall_tau_b": -0.0539,
+      "top100_overlap_natural_universes": 3,
+      "top100_jaccard_natural": 0.0152,
+      "top100_overlap_common_scored_universe": 5,
+      "median_abs_rank_shift_pairwise": 179.0,
+      "p90_abs_rank_shift_pairwise": 397.2000000000003,
+      "share_moving_more_than_500_ranks": 0.0068,
+      "max_abs_rank_shift": 563
+    },
+    "eal_loss_rate_total__vs__buildings_only_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.1854,
+      "kendall_tau_b": -0.1289,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 2,
+      "median_abs_rank_shift_pairwise": 1068.0,
+      "p90_abs_rank_shift_pairwise": 2387.8,
+      "share_moving_more_than_500_ranks": 0.7497,
+      "max_abs_rank_shift": 3210
+    },
+    "eal_loss_rate_total__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.1284,
+      "kendall_tau_b": -0.0877,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 2,
+      "median_abs_rank_shift_pairwise": 1053.0,
+      "p90_abs_rank_shift_pairwise": 2309.9,
+      "share_moving_more_than_500_ranks": 0.7432,
+      "max_abs_rank_shift": 3205
+    },
+    "eal_loss_rate_total__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.1017,
+      "kendall_tau_b": -0.069,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 1,
+      "median_abs_rank_shift_pairwise": 1049.5,
+      "p90_abs_rank_shift_pairwise": 2290.0,
+      "share_moving_more_than_500_ranks": 0.7379,
+      "max_abs_rank_shift": 3143
+    },
+    "eal_loss_rate_total__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.0663,
+      "kendall_tau_b": -0.0447,
+      "top100_overlap_natural_universes": 2,
+      "top100_jaccard_natural": 0.0101,
+      "top100_overlap_common_scored_universe": 2,
+      "median_abs_rank_shift_pairwise": 1018.0,
+      "p90_abs_rank_shift_pairwise": 2269.8,
+      "share_moving_more_than_500_ranks": 0.7317,
+      "max_abs_rank_shift": 3158
+    },
+    "building_loss_rate__vs__flood_eal_fema_consistent": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.0364,
+      "kendall_tau_b": -0.0253,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 5,
+      "median_abs_rank_shift_pairwise": 977.5,
+      "p90_abs_rank_shift_pairwise": 2252.9,
+      "share_moving_more_than_500_ranks": 0.7104,
+      "max_abs_rank_shift": 3212
+    },
+    "building_loss_rate__vs__flood_eal_complete_case": {
+      "n_pairwise": 588,
+      "spearman_rho": -0.1904,
+      "kendall_tau_b": -0.1299,
+      "top100_overlap_natural_universes": 3,
+      "top100_jaccard_natural": 0.0152,
+      "top100_overlap_common_scored_universe": 9,
+      "median_abs_rank_shift_pairwise": 203.5,
+      "p90_abs_rank_shift_pairwise": 438.30000000000007,
+      "share_moving_more_than_500_ranks": 0.0255,
+      "max_abs_rank_shift": 573
+    },
+    "building_loss_rate__vs__inland_flood_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": -0.0442,
+      "kendall_tau_b": -0.0306,
+      "top100_overlap_natural_universes": 1,
+      "top100_jaccard_natural": 0.005,
+      "top100_overlap_common_scored_universe": 5,
+      "median_abs_rank_shift_pairwise": 981.0,
+      "p90_abs_rank_shift_pairwise": 2262.7000000000003,
+      "share_moving_more_than_500_ranks": 0.7144,
+      "max_abs_rank_shift": 3212
+    },
+    "building_loss_rate__vs__coastal_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.0441,
+      "kendall_tau_b": 0.0318,
+      "top100_overlap_natural_universes": 10,
+      "top100_jaccard_natural": 0.0526,
+      "top100_overlap_common_scored_universe": 22,
+      "median_abs_rank_shift_pairwise": 164.0,
+      "p90_abs_rank_shift_pairwise": 384.0,
+      "share_moving_more_than_500_ranks": 0.0017,
+      "max_abs_rank_shift": 525
+    },
+    "building_loss_rate__vs__buildings_only_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.1133,
+      "kendall_tau_b": 0.0765,
+      "top100_overlap_natural_universes": 4,
+      "top100_jaccard_natural": 0.0204,
+      "top100_overlap_common_scored_universe": 15,
+      "median_abs_rank_shift_pairwise": 881.5,
+      "p90_abs_rank_shift_pairwise": 2081.9,
+      "share_moving_more_than_500_ranks": 0.6872,
+      "max_abs_rank_shift": 3122
+    },
+    "building_loss_rate__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.1015,
+      "kendall_tau_b": 0.0678,
+      "top100_overlap_natural_universes": 3,
+      "top100_jaccard_natural": 0.0152,
+      "top100_overlap_common_scored_universe": 15,
+      "median_abs_rank_shift_pairwise": 866.5,
+      "p90_abs_rank_shift_pairwise": 2121.9,
+      "share_moving_more_than_500_ranks": 0.6921,
+      "max_abs_rank_shift": 3118
+    },
+    "building_loss_rate__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.088,
+      "kendall_tau_b": 0.0585,
+      "top100_overlap_natural_universes": 3,
+      "top100_jaccard_natural": 0.0152,
+      "top100_overlap_common_scored_universe": 13,
+      "median_abs_rank_shift_pairwise": 879.0,
+      "p90_abs_rank_shift_pairwise": 2127.9,
+      "share_moving_more_than_500_ranks": 0.6928,
+      "max_abs_rank_shift": 3134
+    },
+    "building_loss_rate__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.0629,
+      "kendall_tau_b": 0.0417,
+      "top100_overlap_natural_universes": 2,
+      "top100_jaccard_natural": 0.0101,
+      "top100_overlap_common_scored_universe": 10,
+      "median_abs_rank_shift_pairwise": 906.5,
+      "p90_abs_rank_shift_pairwise": 2135.9,
+      "share_moving_more_than_500_ranks": 0.6946,
+      "max_abs_rank_shift": 3158
+    },
+    "flood_eal_fema_consistent__vs__flood_eal_complete_case": {
+      "n_pairwise": 588,
+      "spearman_rho": 1.0,
+      "kendall_tau_b": 1.0,
+      "top100_overlap_natural_universes": 61,
+      "top100_jaccard_natural": 0.4388,
+      "top100_overlap_common_scored_universe": 61,
+      "median_abs_rank_shift_pairwise": 0.0,
+      "p90_abs_rank_shift_pairwise": 0.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 0
+    },
+    "flood_eal_fema_consistent__vs__inland_flood_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9974,
+      "kendall_tau_b": 0.9886,
+      "top100_overlap_natural_universes": 96,
+      "top100_jaccard_natural": 0.9231,
+      "top100_overlap_common_scored_universe": 96,
+      "median_abs_rank_shift_pairwise": 10.0,
+      "p90_abs_rank_shift_pairwise": 15.0,
+      "share_moving_more_than_500_ranks": 0.0037,
+      "max_abs_rank_shift": 1333
+    },
+    "flood_eal_fema_consistent__vs__coastal_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.5302,
+      "kendall_tau_b": 0.373,
+      "top100_overlap_natural_universes": 30,
+      "top100_jaccard_natural": 0.1765,
+      "top100_overlap_common_scored_universe": 30,
+      "median_abs_rank_shift_pairwise": 108.0,
+      "p90_abs_rank_shift_pairwise": 261.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 471
+    },
+    "flood_eal_fema_consistent__vs__buildings_only_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9215,
+      "kendall_tau_b": 0.7986,
+      "top100_overlap_natural_universes": 75,
+      "top100_jaccard_natural": 0.6,
+      "top100_overlap_common_scored_universe": 76,
+      "median_abs_rank_shift_pairwise": 144.0,
+      "p90_abs_rank_shift_pairwise": 454.0,
+      "share_moving_more_than_500_ranks": 0.0848,
+      "max_abs_rank_shift": 3152
+    },
+    "flood_eal_fema_consistent__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8926,
+      "kendall_tau_b": 0.7453,
+      "top100_overlap_natural_universes": 74,
+      "top100_jaccard_natural": 0.5873,
+      "top100_overlap_common_scored_universe": 74,
+      "median_abs_rank_shift_pairwise": 193.0,
+      "p90_abs_rank_shift_pairwise": 626.8000000000002,
+      "share_moving_more_than_500_ranks": 0.1569,
+      "max_abs_rank_shift": 3151
+    },
+    "flood_eal_fema_consistent__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8928,
+      "kendall_tau_b": 0.7388,
+      "top100_overlap_natural_universes": 75,
+      "top100_jaccard_natural": 0.6,
+      "top100_overlap_common_scored_universe": 75,
+      "median_abs_rank_shift_pairwise": 199.0,
+      "p90_abs_rank_shift_pairwise": 664.7000000000003,
+      "share_moving_more_than_500_ranks": 0.1745,
+      "max_abs_rank_shift": 3166
+    },
+    "flood_eal_fema_consistent__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8677,
+      "kendall_tau_b": 0.6984,
+      "top100_overlap_natural_universes": 75,
+      "top100_jaccard_natural": 0.6,
+      "top100_overlap_common_scored_universe": 75,
+      "median_abs_rank_shift_pairwise": 232.0,
+      "p90_abs_rank_shift_pairwise": 787.6000000000004,
+      "share_moving_more_than_500_ranks": 0.2373,
+      "max_abs_rank_shift": 3179
+    },
+    "flood_eal_complete_case__vs__inland_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.9922,
+      "kendall_tau_b": 0.9557,
+      "top100_overlap_natural_universes": 60,
+      "top100_jaccard_natural": 0.4286,
+      "top100_overlap_common_scored_universe": 60,
+      "median_abs_rank_shift_pairwise": 7.0,
+      "p90_abs_rank_shift_pairwise": 16.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 182
+    },
+    "flood_eal_complete_case__vs__coastal_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.5302,
+      "kendall_tau_b": 0.373,
+      "top100_overlap_natural_universes": 45,
+      "top100_jaccard_natural": 0.2903,
+      "top100_overlap_common_scored_universe": 45,
+      "median_abs_rank_shift_pairwise": 108.0,
+      "p90_abs_rank_shift_pairwise": 261.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 471
+    },
+    "flood_eal_complete_case__vs__buildings_only_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.8788,
+      "kendall_tau_b": 0.7129,
+      "top100_overlap_natural_universes": 57,
+      "top100_jaccard_natural": 0.3986,
+      "top100_overlap_common_scored_universe": 58,
+      "median_abs_rank_shift_pairwise": 53.5,
+      "p90_abs_rank_shift_pairwise": 128.30000000000007,
+      "share_moving_more_than_500_ranks": 0.0017,
+      "max_abs_rank_shift": 528
+    },
+    "flood_eal_complete_case__vs__non_population_eal_vsl0": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.8803,
+      "kendall_tau_b": 0.7128,
+      "top100_overlap_natural_universes": 58,
+      "top100_jaccard_natural": 0.4085,
+      "top100_overlap_common_scored_universe": 58,
+      "median_abs_rank_shift_pairwise": 52.0,
+      "p90_abs_rank_shift_pairwise": 127.30000000000007,
+      "share_moving_more_than_500_ranks": 0.0017,
+      "max_abs_rank_shift": 528
+    },
+    "flood_eal_complete_case__vs__eal_vsl_half": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.8788,
+      "kendall_tau_b": 0.7097,
+      "top100_overlap_natural_universes": 58,
+      "top100_jaccard_natural": 0.4085,
+      "top100_overlap_common_scored_universe": 59,
+      "median_abs_rank_shift_pairwise": 55.0,
+      "p90_abs_rank_shift_pairwise": 128.0,
+      "share_moving_more_than_500_ranks": 0.0017,
+      "max_abs_rank_shift": 540
+    },
+    "flood_eal_complete_case__vs__eal_vsl_double": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.8638,
+      "kendall_tau_b": 0.688,
+      "top100_overlap_natural_universes": 58,
+      "top100_jaccard_natural": 0.4085,
+      "top100_overlap_common_scored_universe": 58,
+      "median_abs_rank_shift_pairwise": 57.0,
+      "p90_abs_rank_shift_pairwise": 136.0,
+      "share_moving_more_than_500_ranks": 0.0017,
+      "max_abs_rank_shift": 551
+    },
+    "inland_flood_eal__vs__coastal_flood_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.4703,
+      "kendall_tau_b": 0.3281,
+      "top100_overlap_natural_universes": 27,
+      "top100_jaccard_natural": 0.1561,
+      "top100_overlap_common_scored_universe": 27,
+      "median_abs_rank_shift_pairwise": 115.5,
+      "p90_abs_rank_shift_pairwise": 279.60000000000014,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 473
+    },
+    "inland_flood_eal__vs__buildings_only_eal": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9153,
+      "kendall_tau_b": 0.79,
+      "top100_overlap_natural_universes": 74,
+      "top100_jaccard_natural": 0.5873,
+      "top100_overlap_common_scored_universe": 75,
+      "median_abs_rank_shift_pairwise": 152.0,
+      "p90_abs_rank_shift_pairwise": 473.0,
+      "share_moving_more_than_500_ranks": 0.0903,
+      "max_abs_rank_shift": 3151
+    },
+    "inland_flood_eal__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8862,
+      "kendall_tau_b": 0.7371,
+      "top100_overlap_natural_universes": 73,
+      "top100_jaccard_natural": 0.5748,
+      "top100_overlap_common_scored_universe": 73,
+      "median_abs_rank_shift_pairwise": 202.0,
+      "p90_abs_rank_shift_pairwise": 645.9000000000001,
+      "share_moving_more_than_500_ranks": 0.1665,
+      "max_abs_rank_shift": 3150
+    },
+    "inland_flood_eal__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8872,
+      "kendall_tau_b": 0.7315,
+      "top100_overlap_natural_universes": 74,
+      "top100_jaccard_natural": 0.5873,
+      "top100_overlap_common_scored_universe": 74,
+      "median_abs_rank_shift_pairwise": 205.5,
+      "p90_abs_rank_shift_pairwise": 681.9000000000001,
+      "share_moving_more_than_500_ranks": 0.1822,
+      "max_abs_rank_shift": 3165
+    },
+    "inland_flood_eal__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.8635,
+      "kendall_tau_b": 0.6929,
+      "top100_overlap_natural_universes": 74,
+      "top100_jaccard_natural": 0.5873,
+      "top100_overlap_common_scored_universe": 74,
+      "median_abs_rank_shift_pairwise": 236.0,
+      "p90_abs_rank_shift_pairwise": 805.0,
+      "share_moving_more_than_500_ranks": 0.2426,
+      "max_abs_rank_shift": 3178
+    },
+    "coastal_flood_eal__vs__buildings_only_eal": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.507,
+      "kendall_tau_b": 0.3546,
+      "top100_overlap_natural_universes": 39,
+      "top100_jaccard_natural": 0.2422,
+      "top100_overlap_common_scored_universe": 39,
+      "median_abs_rank_shift_pairwise": 106.5,
+      "p90_abs_rank_shift_pairwise": 273.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 468
+    },
+    "coastal_flood_eal__vs__non_population_eal_vsl0": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.5096,
+      "kendall_tau_b": 0.3569,
+      "top100_overlap_natural_universes": 38,
+      "top100_jaccard_natural": 0.2346,
+      "top100_overlap_common_scored_universe": 39,
+      "median_abs_rank_shift_pairwise": 105.0,
+      "p90_abs_rank_shift_pairwise": 271.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 467
+    },
+    "coastal_flood_eal__vs__eal_vsl_half": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.4993,
+      "kendall_tau_b": 0.3485,
+      "top100_overlap_natural_universes": 37,
+      "top100_jaccard_natural": 0.227,
+      "top100_overlap_common_scored_universe": 37,
+      "median_abs_rank_shift_pairwise": 105.0,
+      "p90_abs_rank_shift_pairwise": 278.60000000000014,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 474
+    },
+    "coastal_flood_eal__vs__eal_vsl_double": {
+      "n_pairwise": 588,
+      "spearman_rho": 0.469,
+      "kendall_tau_b": 0.3243,
+      "top100_overlap_natural_universes": 29,
+      "top100_jaccard_natural": 0.1696,
+      "top100_overlap_common_scored_universe": 29,
+      "median_abs_rank_shift_pairwise": 109.0,
+      "p90_abs_rank_shift_pairwise": 290.0,
+      "share_moving_more_than_500_ranks": 0.0,
+      "max_abs_rank_shift": 480
+    },
+    "buildings_only_eal__vs__non_population_eal_vsl0": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9773,
+      "kendall_tau_b": 0.9083,
+      "top100_overlap_natural_universes": 97,
+      "top100_jaccard_natural": 0.9417,
+      "top100_overlap_common_scored_universe": 97,
+      "median_abs_rank_shift_pairwise": 65.0,
+      "p90_abs_rank_shift_pairwise": 222.0,
+      "share_moving_more_than_500_ranks": 0.0316,
+      "max_abs_rank_shift": 2515
+    },
+    "buildings_only_eal__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9741,
+      "kendall_tau_b": 0.88,
+      "top100_overlap_natural_universes": 94,
+      "top100_jaccard_natural": 0.8868,
+      "top100_overlap_common_scored_universe": 93,
+      "median_abs_rank_shift_pairwise": 96.0,
+      "p90_abs_rank_shift_pairwise": 303.9000000000001,
+      "share_moving_more_than_500_ranks": 0.0322,
+      "max_abs_rank_shift": 2450
+    },
+    "buildings_only_eal__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9413,
+      "kendall_tau_b": 0.8027,
+      "top100_overlap_natural_universes": 86,
+      "top100_jaccard_natural": 0.7544,
+      "top100_overlap_common_scored_universe": 85,
+      "median_abs_rank_shift_pairwise": 164.0,
+      "p90_abs_rank_shift_pairwise": 505.0,
+      "share_moving_more_than_500_ranks": 0.1037,
+      "max_abs_rank_shift": 2255
+    },
+    "non_population_eal_vsl0__vs__eal_vsl_half": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9904,
+      "kendall_tau_b": 0.9271,
+      "top100_overlap_natural_universes": 96,
+      "top100_jaccard_natural": 0.9231,
+      "top100_overlap_common_scored_universe": 95,
+      "median_abs_rank_shift_pairwise": 60.0,
+      "p90_abs_rank_shift_pairwise": 174.0,
+      "share_moving_more_than_500_ranks": 0.0096,
+      "max_abs_rank_shift": 1389
+    },
+    "non_population_eal_vsl0__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9469,
+      "kendall_tau_b": 0.8162,
+      "top100_overlap_natural_universes": 86,
+      "top100_jaccard_natural": 0.7544,
+      "top100_overlap_common_scored_universe": 85,
+      "median_abs_rank_shift_pairwise": 154.0,
+      "p90_abs_rank_shift_pairwise": 448.9000000000001,
+      "share_moving_more_than_500_ranks": 0.0743,
+      "max_abs_rank_shift": 2245
+    },
+    "eal_vsl_half__vs__eal_vsl_double": {
+      "n_pairwise": 3232,
+      "spearman_rho": 0.9814,
+      "kendall_tau_b": 0.8891,
+      "top100_overlap_natural_universes": 90,
+      "top100_jaccard_natural": 0.8182,
+      "top100_overlap_common_scored_universe": 90,
+      "median_abs_rank_shift_pairwise": 94.0,
+      "p90_abs_rank_shift_pairwise": 282.0,
+      "share_moving_more_than_500_ranks": 0.0161,
+      "max_abs_rank_shift": 1162
+    }
+  },
+  "composite_vs_eal_community_risk_factor": {
+    "identity": "RISK_VALUE = EAL_VALT x CRF_VALUE (verified, scored counties)",
+    "max_relative_deviation": 8.173414672219994e-16,
+    "crf_min": 0.515445052,
+    "crf_median": 1.1341123445,
+    "crf_max": 2.0,
+    "suffolk_crf": 0.892255661,
+    "counties_ranked_higher_by_composite_than_eal": 1609,
+    "counties_ranked_lower_by_composite_than_eal": 1517,
+    "largest_composite_gains": [
+      {
+        "county": "Oglala Lakota County, SD",
+        "eal_rank_scored": 2219,
+        "composite_rank": 1578,
+        "gain": 641
+      },
+      {
+        "county": "Rosebud County, MT",
+        "eal_rank_scored": 2194,
+        "composite_rank": 1582,
+        "gain": 612
+      },
+      {
+        "county": "Martin County, KY",
+        "eal_rank_scored": 2181,
+        "composite_rank": 1575,
+        "gain": 606
+      },
+      {
+        "county": "Jim Hogg County, TX",
+        "eal_rank_scored": 2318,
+        "composite_rank": 1716,
+        "gain": 602
+      },
+      {
+        "county": "Northwest Arctic, Alaska",
+        "eal_rank_scored": 2022,
+        "composite_rank": 1429,
+        "gain": 593
+      }
+    ],
+    "largest_composite_losses": [
+      {
+        "county": "Calumet County, WI",
+        "eal_rank_scored": 1298,
+        "composite_rank": 2196,
+        "gain": -898
+      },
+      {
+        "county": "Bremer County, IA",
+        "eal_rank_scored": 1505,
+        "composite_rank": 2373,
+        "gain": -868
+      },
+      {
+        "county": "Nantucket County, MA",
+        "eal_rank_scored": 1078,
+        "composite_rank": 1929,
+        "gain": -851
+      },
+      {
+        "county": "Union County, OH",
+        "eal_rank_scored": 1272,
+        "composite_rank": 2116,
+        "gain": -844
+      },
+      {
+        "county": "Steele County, MN",
+        "eal_rank_scored": 1144,
+        "composite_rank": 1977,
+        "gain": -833
+      }
+    ]
+  },
+  "national_totals": {
+    "eal_total_usd": 153754543988.94775,
+    "buildings_usd": 108220110646.06386,
+    "population_equivalence_usd": 40715281701.81421,
+    "agriculture_usd": 4819151628.793499,
+    "fatality_equivalents_per_year": 2971.9183718057884,
+    "inland_flood_usd_all_3232": 65272047117.42198,
+    "coastal_flood_usd_where_present_n588": 993435874.0890565,
+    "combined_flood_all_3232_usd": 66265482991.511024,
+    "combined_flood_share_of_total_eal_all_3232": 0.43098227390453153,
+    "combined_flood_buildings_usd": 63883726714.189674,
+    "combined_flood_population_equivalence_usd": 1950862545.629999,
+    "combined_flood_fatality_equivalents_per_year": 142.3987259940137,
+    "combined_flood_agriculture_inland_only_usd": 430893724.3526124,
+    "combined_flood_territory_88_usd": 335502363.4042975,
+    "eal_total_scored_3144_usd": 150079209149.95157,
+    "inland_flood_scored_3144_usd": 64939988052.856445,
+    "coastal_flood_scored_3144_usd": 989992575.2502887,
+    "combined_flood_scored_3144_usd_secondary": 65929980628.10673,
+    "combined_flood_share_of_scored_eal_secondary": 0.4393012263426363,
+    "inland_flood_share_of_scored_eal": 0.43270475917801304,
+    "inland_flood_buildings_usd": 62962605679.50232,
+    "inland_share_of_buildings_only_eal": 0.5818013426859527,
+    "inland_share_of_national_eal": 0.42452109332205423,
+    "top100_share_total_eal": 0.42402623507070475,
+    "top100_share_buildings_only": 0.4409097698808264,
+    "top100_share_flood_eal_all_3232": 0.42550025121702356,
+    "top100_share_vsl_double": 0.4240020911263648,
+    "top100_share_vsl0": 0.4301411510316481
+  },
+  "flood_scope": {
+    "combined_flood_convention": "Estimand A: combined flood EAL is defined for all 3,232 records. Inland-flood EAL is published for all 3,232; coastal-flood EAL is published for 588 counties (500 scored + 88 territory); the 2,644 counties rated 'Not Applicable' for coastal flooding contribute inland only, labelled as such. The 88 territory counties lack SOVI/RESL/RISK_SCORE only; their flood EAL is published and included in ranking and totals. This atlas-derived sum excludes hurricane-attributed flood damage. (Sensitivity-only complete-case view: the 588 counties with a published coastal-flood EAL value.)",
+    "suffolk_flood_share_of_own_eal": 0.6822325145247364,
+    "suffolk_combined_flood_rank": 33,
+    "suffolk_combined_flood_rank_denominator_n": 3232,
+    "median_county_flood_share_all_3232": 0.4207690477632977,
+    "counties_flood_share_ge_50pct_all_3232": 1101,
+    "counties_flood_share_ge_25pct_all_3232": 2596,
+    "n_flood_share_universe_all_records": 3232,
+    "secondary_robustness_scored_universe": {
+      "status": "SECONDARY robustness note only, never the headline",
+      "definition": "Same combined-flood quantity restricted to the 3,144 counties FEMA scores (composite RISK_SCORE present), for comparability with percentile statements.",
+      "suffolk_rank_scored_universe": 33,
+      "denominator_n_scored": 3144,
+      "combined_flood_scored_usd": 65929980628.10673,
+      "combined_flood_share_of_scored_eal": 0.4393012263426363,
+      "median_county_flood_share_scored": 0.4274318922427705
+    }
+  },
+  "vsl_scenarios": {
+    "vsl_0": {
+      "rate_usd_per_fatality_equivalent": 0,
+      "national_total_usd": 113039262274.85736,
+      "suffolk_total_usd": 280209719.65018713,
+      "suffolk_rank_of_3232": 50,
+      "spearman_vs_actual_total_eal": 0.9749,
+      "top100_overlap_vs_actual": 90,
+      "suffolk_flood_share": 0.772183324910083
+    },
+    "vsl_half_6.85M": {
+      "rate_usd_per_fatality_equivalent": 6850000.0,
+      "national_total_usd": 133396903121.727,
+      "suffolk_total_usd": 300359199.11163324,
+      "suffolk_rank_of_3232": 58,
+      "spearman_vs_actual_total_eal": 0.9961,
+      "top100_overlap_vs_actual": 94,
+      "suffolk_flood_share": 0.724190762254214
+    },
+    "vsl_actual_13.7M": {
+      "rate_usd_per_fatality_equivalent": 13700000,
+      "national_total_usd": 153754543988.94775,
+      "suffolk_total_usd": 320508679.0706194,
+      "suffolk_rank_of_3232": 68,
+      "spearman_vs_actual_total_eal": 1.0,
+      "top100_overlap_vs_actual": 100,
+      "suffolk_flood_share": 0.6822325134903919
+    },
+    "vsl_double_27.4M": {
+      "rate_usd_per_fatality_equivalent": 27400000,
+      "national_total_usd": 194469825662.33597,
+      "suffolk_total_usd": 360807637.4959716,
+      "suffolk_rank_of_3232": 79,
+      "spearman_vs_actual_total_eal": 0.9943,
+      "top100_overlap_vs_actual": 96,
+      "suffolk_flood_share": 0.6123750926600917
+    }
+  },
+  "suffolk_heat_wave_composition": {
+    "suffolk_heat_eal_total_usd": 6734394.465224434,
+    "suffolk_heat_buildings_usd": 9.036446825262402,
+    "suffolk_heat_population_equivalence_usd": 6714430.202945237,
+    "suffolk_heat_fatality_equivalents": 0.490104394375554
+  },
+  "rating_vs_percentile": {
+    "classes": {
+      "Very Low": {
+        "n": 1345,
+        "score_min": 0.031806615776081,
+        "score_max": 42.77989821882952,
+        "composite_rank_best": 1800,
+        "composite_rank_worst": 3144,
+        "eal_median_usd": 6805245.068261581,
+        "eal_min_usd": 58036.68929488146,
+        "eal_max_usd": 22876666.323373113,
+        "eal_max_min_ratio": 394.1759359693648,
+        "share_of_national_eal": 0.06290145570280885
+      },
+      "Relatively Low": {
+        "n": 1200,
+        "score_min": 42.8117048346056,
+        "score_max": 80.94783715012723,
+        "composite_rank_best": 600,
+        "composite_rank_worst": 1799,
+        "eal_median_usd": 20232286.100425318,
+        "eal_min_usd": 7839284.968167472,
+        "eal_max_usd": 74823944.67853832,
+        "eal_max_min_ratio": 9.544741004105804,
+        "share_of_national_eal": 0.17680227859299022
+      },
+      "Relatively Moderate": {
+        "n": 420,
+        "score_min": 80.97964376590329,
+        "score_max": 94.30661577608144,
+        "composite_rank_best": 180,
+        "composite_rank_worst": 599,
+        "eal_median_usd": 68411409.4172154,
+        "eal_min_usd": 26272412.117488828,
+        "eal_max_usd": 215226919.2371173,
+        "eal_max_min_ratio": 8.192126336730482,
+        "share_of_national_eal": 0.21523645845124242
+      },
+      "Relatively High": {
+        "n": 162,
+        "score_min": 94.3384223918575,
+        "score_max": 99.45928753180662,
+        "composite_rank_best": 18,
+        "composite_rank_worst": 179,
+        "eal_median_usd": 262373116.50779313,
+        "eal_min_usd": 104935734.37227124,
+        "eal_max_usd": 762169091.27135,
+        "eal_max_min_ratio": 7.263198717106891,
+        "share_of_national_eal": 0.30732384625784254
+      },
+      "Very High": {
+        "n": 17,
+        "score_min": 99.49109414758269,
+        "score_max": 100.0,
+        "composite_rank_best": 1,
+        "composite_rank_worst": 17,
+        "eal_median_usd": 1884810318.9883263,
+        "eal_min_usd": 667071998.2603643,
+        "eal_max_usd": 7601846373.1585455,
+        "eal_max_min_ratio": 11.395840918196473,
+        "share_of_national_eal": 0.21383205062183705
+      }
+    },
+    "insufficient_data_n": 88,
+    "insufficient_data_eal_median_usd": 27424565.868818812,
+    "insufficient_data_share_of_national_eal": 0.023903910373278957,
+    "suffolk": {
+      "rating": "Relatively High",
+      "score": 97.32824427480915,
+      "rank_within_relatively_high_by_score": 68,
+      "n_relatively_high": 162,
+      "counties_above_suffolk": 84,
+      "score_points_below_very_high_floor": 2.162849872773535,
+      "score_points_above_relatively_high_floor": 2.989821882951645
+    },
+    "equal_quintile_counterfactual_counts": [
+      628,
+      629,
+      629,
+      629,
+      629
+    ],
+    "relatively_or_very_high_n": 179,
+    "top_quintile_n": 629
+  },
+  "small_denominator": {
+    "per_capita": {
+      "median_denominator_top100": 2897.0,
+      "median_denominator_all": 25791.5,
+      "top100_with_population_under_10000": 90,
+      "top100_with_population_under_50000": 99
+    },
+    "loss_rate": {
+      "median_denominator_top100": 1584010201.0,
+      "median_denominator_all": 6239465591.5
+    },
+    "per_capita_population_ge_10000": {
+      "n": 2491,
+      "suffolk_rank": 2391,
+      "top100_overlap_vs_unrestricted": 10,
+      "median_per_capita_usd": 488.13112094394126
+    },
+    "per_capita_population_ge_50000": {
+      "n": 1005,
+      "suffolk_rank": 924,
+      "top100_overlap_vs_unrestricted": 1,
+      "median_per_capita_usd": 372.96076302408056
+    },
+    "per_capita_population_ge_100000": {
+      "n": 609,
+      "suffolk_rank": 546,
+      "top100_overlap_vs_unrestricted": 0,
+      "median_per_capita_usd": 350.1089962838087
+    },
+    "per_capita_top100_insufficient_data": 4,
+    "loss_rate_top100_insufficient_data": 27,
+    "building_loss_rate_top100_insufficient_data": 55
+  },
+  "suffolk": {
+    "county": "Suffolk County, New York",
+    "stcofips": 36103,
+    "population": 1524969,
+    "building_value_usd": 391888251724.0,
+    "rating": "Relatively High",
+    "sovi_score": 21.62849873,
+    "resl_score": 94.05216284987277,
+    "crf_value": 0.892255661,
+    "eal_components_usd": {
+      "buildings": 277471031.84660614,
+      "population_equivalence": 40298959.06470162,
+      "agriculture": 2738687.8035810236,
+      "total": 320508679.0706194,
+      "fatality_equivalents_per_year": 2.941529848386295
+    },
+    "ranks_by_view": {
+      "composite_score": {
+        "rank": 85,
+        "of_n": 3144,
+        "value": 97.32824427480915
+      },
+      "eal_total": {
+        "rank": 68,
+        "of_n": 3232,
+        "value": 320508679.0706194
+      },
+      "eal_per_capita": {
+        "rank": 3129,
+        "of_n": 3232,
+        "value": 210.1738980075132
+      },
+      "eal_loss_rate_total": {
+        "rank": 3201,
+        "of_n": 3232,
+        "value": 817857.3296357656
+      },
+      "building_loss_rate": {
+        "rank": 3110,
+        "of_n": 3232,
+        "value": 708036.1062776236
+      },
+      "flood_eal_fema_consistent": {
+        "rank": 33,
+        "of_n": 3232,
+        "value": 218661442.04935044
+      },
+      "flood_eal_complete_case": {
+        "rank": 21,
+        "of_n": 588,
+        "value": 218661442.04935044
+      },
+      "inland_flood_eal": {
+        "rank": 40,
+        "of_n": 3232,
+        "value": 193341418.62192827
+      },
+      "coastal_flood_eal": {
+        "rank": 4,
+        "of_n": 588,
+        "value": 25320023.42742216
+      },
+      "buildings_only_eal": {
+        "rank": 51,
+        "of_n": 3232,
+        "value": 277471031.84660614
+      },
+      "non_population_eal_vsl0": {
+        "rank": 50,
+        "of_n": 3232,
+        "value": 280209719.65018713
+      },
+      "eal_vsl_half": {
+        "rank": 58,
+        "of_n": 3232,
+        "value": 300359199.11163324
+      },
+      "eal_vsl_double": {
+        "rank": 79,
+        "of_n": 3232,
+        "value": 360807637.4959716
+      }
+    },
+    "coastal_score_rank_of_500": 8,
+    "coastal_score_n": 500,
+    "inland_score_rank_of_3144": 54,
+    "inland_score": 98.31424936386767,
+    "coastal_score": 98.6
+  }
+}

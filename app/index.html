@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Climate &amp; Flood Risk Atlas — County-Level Natural Hazard Risk</title>
+<meta name="description" content="Interactive choropleth atlas of FEMA National Risk Index scores, expected annual loss, social vulnerability and community resilience: 3,144 of 3,232 U.S. counties and county equivalents scored overall (88 Insufficient Data), with a Suffolk County, NY flood case study.">
+<style>
+  :root{
+    --bg:#0a1628; --bg2:#0d1d36; --panel:#101f3a; --panel2:#132747;
+    --ink:#e8f1f8; --muted:#9db4c8; --faint:#8aa3ba; /* faint: 5.7:1 on --panel2, 6.9:1 on --bg (WCAG AA) */
+    --teal:#2dd4bf; --teal-dim:#15917b; --line:#1f3a5f; --line-soft:#18304f;
+    --line-control:#557fa3; /* control boundaries: 3.5:1 on --panel2 (WCAG 1.4.11); --line was 1.3:1 */
+    --amber:#e9c46a; --coral:#f4845f; --red:#e4572e;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(45,212,191,.10), transparent 60%),
+      radial-gradient(900px 600px at -10% 0%, rgba(21,97,109,.25), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height:1.45;
+  }
+  a{color:var(--teal)}
+  button{font:inherit; cursor:pointer}
+  :focus-visible{outline:3px solid var(--teal); outline-offset:2px; border-radius:6px;
+        box-shadow:0 0 0 5px #04241f}
+  svg#map:focus-visible{outline-offset:-3px; box-shadow:none}
+  /* Screen-reader-only text (was used by #report-heading but never defined) */
+  .sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px;
+        overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+  .skip-link{position:absolute; left:16px; top:-60px; z-index:100; background:var(--teal);
+        color:#04241f; font-weight:750; padding:10px 16px; border-radius:0 0 10px 10px;
+        transition:top .15s ease}
+  .skip-link:focus{top:0; color:#04241f}
+
+  /* ---------- header ---------- */
+  header{max-width:1560px; margin:0 auto; padding:28px 24px 8px}
+  .eyebrow{letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; color:var(--teal); font-weight:700; margin:0 0 6px}
+  h1{margin:0; font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.12; font-weight:800}
+  h1 .accent{color:var(--teal)}
+  .subtitle{margin:10px 0 0; color:var(--muted); max-width:880px; font-size:1.02rem}
+  .disclaimer{margin:16px 0 2px; border:1.5px solid var(--amber); border-left:6px solid var(--amber);
+        background:linear-gradient(160deg, rgba(233,196,106,.16), rgba(233,196,106,.05));
+        border-radius:12px; padding:13px 16px; max-width:1100px}
+  .disclaimer strong{color:#fde68a; font-size:1.02rem}
+  .disclaimer span{color:var(--ink)}
+  .disclaimer p{margin:4px 0 0; color:var(--muted); font-size:.9rem}
+  .note{color:var(--muted); font-size:.84rem; margin:8px 0 0}
+  .note strong{color:var(--ink)}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0 6px}
+  .stat{background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+        border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow)}
+  .stat .v{font-size:1.55rem; font-weight:800; color:#fff; line-height:1.1}
+  .stat .v small{font-size:.95rem; color:var(--teal); font-weight:700}
+  .stat .l{color:var(--muted); font-size:.82rem; margin-top:3px}
+
+  /* ---------- layout ---------- */
+  main{max-width:1560px; margin:0 auto; padding:14px 24px 8px;
+       display:grid; grid-template-columns:292px minmax(0,1fr) 348px; gap:16px; align-items:start}
+  .card{background:linear-gradient(170deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+        border-radius:var(--radius); box-shadow:var(--shadow); padding:16px}
+  .card h2{margin:0 0 4px; font-size:1.02rem; font-weight:750}
+  .card .hint{margin:0 0 12px; color:var(--muted); font-size:.85rem}
+
+  /* ---------- hazard switcher ---------- */
+  .group-label{margin:14px 0 7px; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); font-weight:700}
+  .group-label:first-of-type{margin-top:4px}
+  .chips{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{background:#0c1c34; color:var(--muted); border:1px solid var(--line-control); border-radius:999px;
+        padding:8px 13px; min-height:40px; font-size:.86rem; transition:all .15s ease}
+  .chip:hover{color:var(--ink); border-color:var(--teal-dim)}
+  .chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#04241f; font-weight:750; box-shadow:inset 0 0 0 2px rgba(4,36,31,.55)}
+  .chip small{ font-size:.74em; font-weight:600; margin-left:5px; white-space:nowrap}
+  .chip.flood{border-color:#1d6f8e; color:#a8dcf0}
+  .chip.flood::before{content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+        background:#38bdf8; margin-right:7px; vertical-align:1px}
+  .chip.flood[aria-pressed="true"]{background:#38bdf8; border-color:#38bdf8; color:#04222e; box-shadow:inset 0 0 0 2px rgba(4,34,46,.55)}
+  .chip.flood[aria-pressed="true"]::before{background:#04222e}
+  .metric-toggle{display:flex; flex-wrap:wrap; background:#0c1c34; border:1px solid var(--line-control); border-radius:16px; padding:3px; margin-top:6px}
+  .metric-toggle button{flex:1 1 30%; background:transparent; border:0; color:var(--muted); border-radius:999px;
+        padding:8px 6px; min-height:40px; font-size:.8rem; font-weight:600; white-space:nowrap}
+  .metric-toggle button[aria-pressed="true"]{background:var(--teal); color:#04241f; font-weight:750; box-shadow:inset 0 0 0 2px rgba(4,36,31,.55)} /* 8.8:1; was #eafffa on --teal-dim = 3.8:1 */
+
+  .case-study{margin-top:18px; border:1px solid #1d6f8e; border-radius:var(--radius); padding:14px;
+        background:linear-gradient(160deg, rgba(56,189,248,.14), rgba(45,212,191,.05))}
+  .case-study h3{margin:0 0 5px; font-size:.95rem}
+  .case-study p{margin:0 0 11px; color:var(--muted); font-size:.86rem}
+  .case-study p strong{color:#cdeffd}
+  .btn-primary{background:var(--teal); color:#04241f; border:0; border-radius:10px; padding:11px 14px; min-height:44px; font-weight:750; width:100%}
+  .btn-primary:hover{background:#5eead4}
+
+  /* ---------- map ---------- */
+  .map-card{padding:14px 14px 10px}
+  .map-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; padding:2px 4px 8px}
+  .map-head h2{margin:0; font-size:1.15rem}
+  .map-head .map-sub{color:var(--muted); font-size:.88rem}
+  .map-wrap{position:relative; background:radial-gradient(700px 420px at 50% 38%, #10264a 0%, #0a1a33 70%);
+        border:1px solid var(--line-soft); border-radius:12px; overflow:hidden}
+  svg#map{display:block; width:100%; height:auto}
+  .county{stroke:rgba(232,241,248,.30); stroke-width:.4; cursor:pointer; transition:fill .25s ease}
+  .county:hover{stroke:#fff; stroke-width:1.1}
+  .county.selected{stroke:#fff; stroke-width:1.6}
+  .state-border{fill:none; stroke:rgba(232,241,248,.35); stroke-width:.7; pointer-events:none}
+  .nation-border{fill:none; stroke:rgba(232,241,248,.55); stroke-width:1; pointer-events:none}
+  .zoom-controls{position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px}
+  .zoom-controls button{width:40px; height:40px; border-radius:9px; border:1px solid var(--line-control);
+        background:rgba(13,29,54,.9); color:var(--ink); font-size:1.05rem; line-height:1}
+  .zoom-controls button:hover{border-color:var(--teal)}
+  .legend{display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:11px 4px 4px; font-size:.8rem; color:var(--muted)}
+  .legend .legend-title{font-weight:700; color:var(--ink)}
+  .legend .sw{display:inline-flex; align-items:center; gap:6px}
+  .legend .box{width:16px; height:11px; border-radius:3px; border:1px solid rgba(255,255,255,.45); display:inline-block}
+  .legend .box.na{background:repeating-linear-gradient(45deg,#c3cad4 0 3px,#4b5563 3px 6px)} /* stripes 4.6:1 */
+  .legend .box.insufficient{background:repeating-linear-gradient(-45deg,#f0abfc 0 3px,#701a75 3px 6px)} /* stripes 5.7:1; was 2.3:1 */
+  .legend .legend-note{flex-basis:100%; font-size:.8rem; color:var(--muted)}
+  .coverage-note{margin:4px 4px 2px; font-size:.82rem; color:var(--muted); border-top:1px solid var(--line-soft); padding-top:9px}
+  .coverage-note strong{color:var(--ink)}
+  .map-keys{margin:6px 4px 2px; font-size:.8rem; color:var(--muted)}
+  .map-keys kbd{background:#0c1c34; border:1px solid var(--line-control); border-bottom-width:2px;
+        border-radius:5px; padding:0 5px; font-family:inherit; font-size:.92em; color:var(--ink)}
+  /* Territory callouts (B1): dashed minimum-size boxes + halo labels so the
+     PR/VI/GU/MP/AS insets are findable at default zoom. Overlay only —
+     pointer-events:none keeps every county hover/click untouched. */
+  .territory-callout{fill:rgba(45,212,191,.07); stroke:var(--teal); stroke-width:1.3;
+        stroke-dasharray:5 3.5; pointer-events:none}
+  .inset-label{fill:#a5f3fc; font-size:13px; font-weight:800; letter-spacing:.06em;
+        pointer-events:none; paint-order:stroke; stroke:#0a1628; stroke-width:3.5px;
+        stroke-linejoin:round}
+  .chip:disabled, .metric-toggle button:disabled, .btn-primary:disabled{
+        opacity:.55; cursor:not-allowed}
+  .eal-split .comp-null{color:var(--muted); font-weight:500}
+
+  #tooltip{position:fixed; z-index:50; pointer-events:none; opacity:0; transition:opacity .12s ease;
+        background:rgba(6,17,32,.96); border:1px solid var(--line); border-radius:10px; padding:9px 12px;
+        font-size:.84rem; box-shadow:var(--shadow); max-width:280px}
+  #tooltip .t-name{font-weight:750; color:#fff}
+  #tooltip .t-row{color:var(--muted)}
+  #tooltip .t-row strong{color:var(--teal)}
+
+  /* ---------- search + report + ranking ---------- */
+  .search-wrap{position:relative; margin-bottom:14px}
+  .search-wrap label{display:block; font-size:.8rem; font-weight:700; letter-spacing:.06em;
+        text-transform:uppercase; color:var(--faint); margin-bottom:6px}
+  #search{width:100%; background:#0c1c34; border:1px solid var(--line-control); border-radius:10px; color:var(--ink);
+        padding:11px 12px; min-height:44px; font-size:.95rem}
+  #search:focus{border-color:var(--teal)}
+  #search::placeholder{color:var(--faint)}
+  #search-results{position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:30; margin:0; padding:5px;
+        list-style:none; background:#0d203e; border:1px solid var(--line-control); border-radius:12px; box-shadow:var(--shadow);
+        max-height:300px; overflow:auto; display:none}
+  #search-results.open{display:block}
+  #search-results [role="option"]{display:flex; justify-content:space-between; gap:10px; width:100%; text-align:left;
+        background:transparent; border:0; color:var(--ink); padding:10px; min-height:40px; border-radius:8px;
+        font-size:.92rem; cursor:pointer}
+  #search-results [role="option"]:hover, #search-results [role="option"].active,
+  #search-results [role="option"][aria-selected="true"]{background:#17335e; outline:1px solid var(--teal)}
+  #search-results .sr-state{color:var(--muted); font-size:.82rem}
+  #search-results .sr-empty{color:var(--muted); padding:8px 10px; font-size:.9rem}
+
+  .report-name{font-size:1.28rem; font-weight:800; margin:0; line-height:1.2}
+  .report-sub{color:var(--muted); margin:2px 0 12px; font-size:.9rem}
+  .big-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px}
+  .big{background:#0c1c34; border:1px solid var(--line-soft); border-radius:12px; padding:11px 13px}
+  .big .v{font-size:1.5rem; font-weight:800; color:#fff; line-height:1.1}
+  .big .l{color:var(--muted); font-size:.78rem; margin-top:2px}
+  .rating{display:inline-block; border-radius:999px; padding:2px 10px; font-size:.78rem; font-weight:750; margin-top:6px}
+  .rating.very-high{background:#7f1d1d; color:#fecaca}
+  .rating.relatively-high{background:#7c2d12; color:#fed7aa}
+  .rating.relatively-moderate{background:#713f12; color:#fde68a}
+  .rating.relatively-low{background:#134e4a; color:#99f6e4}
+  .rating.very-low{background:#164e63; color:#a5f3fc}
+  .rating.no-rating{background:#1e293b; color:#94a3b8}
+  .rating.not-applicable{background:#aeb6c2; color:#1f2937}
+  .rating.insufficient-data{background:#701a75; color:#fae8ff}
+  .big .def{color:var(--muted); font-size:.78rem; margin-top:6px}
+  .eal-split{border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:12px 0; background:rgba(233,196,106,.06); font-size:.9rem}
+  .eal-split h3, .eal-split h4{margin:0 0 6px; font-size:.92rem}
+  .bar-label small{display:block; color:var(--faint); font-size:.72rem}
+  .kv{display:grid; grid-template-columns:1fr auto; gap:6px 14px; font-size:.92rem; margin:10px 0}
+  .kv dt{color:var(--muted)} .kv dd{margin:0; font-weight:700; text-align:right}
+  .selected-hazard{border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:10px;
+        padding:10px 12px; margin:12px 0; background:rgba(45,212,191,.06); font-size:.9rem}
+  .selected-hazard strong{color:#fff}
+  .bars h3, .bars h4, .ranking h2, .ranking h3{margin:16px 0 9px; font-size:.92rem}
+  .bar-row{display:grid; grid-template-columns:118px 1fr 74px; align-items:center; gap:9px; font-size:.83rem; margin:6px 0}
+  .bar-row .bar-label{color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bar-track{background:#0c1c34; border-radius:6px; height:13px; overflow:hidden}
+  .bar-fill{height:100%; border-radius:6px; background:linear-gradient(90deg,var(--teal-dim),var(--teal))}
+  .bar-fill.flood{background:linear-gradient(90deg,#0284c7,#38bdf8)} /* dark end 4.2:1 vs track; was 2.9:1 */
+  .bar-row .bar-val{text-align:right; font-weight:700; font-variant-numeric:tabular-nums}
+  .placeholder{color:var(--muted); font-size:.92rem}
+
+  .ranking ol{list-style:none; margin:0; padding:0; counter-reset:rank}
+  .ranking li{counter-increment:rank}
+  .ranking button{display:grid; grid-template-columns:26px 1fr auto; gap:9px; align-items:center; width:100%;
+        background:transparent; border:0; border-bottom:1px solid var(--line-soft); color:var(--ink);
+        padding:9px 4px; min-height:44px; text-align:left; font-size:.92rem}
+  .ranking button:hover{background:#14294d; border-radius:8px}
+  .ranking button::before{content:counter(rank); color:var(--teal); font-weight:800; text-align:center}
+  .ranking .r-name{font-weight:650}
+  .ranking .r-state{color:var(--muted); font-weight:400; font-size:.84rem}
+  .ranking .r-val{font-weight:800; font-variant-numeric:tabular-nums}
+  .ranking .r-val small{display:block; color:var(--muted); font-weight:500; font-size:.74rem; text-align:right}
+
+  /* ---------- status / footer ---------- */
+  #status{max-width:1560px; margin:6px auto 0; padding:0 24px; display:none}
+  #status.show{display:block}
+  #status .status-box{border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px;
+        background:var(--panel); display:flex; gap:16px; align-items:flex-start}
+  #status.error .status-box{border-color:#7f1d1d; background:#2a1220}
+  #status h2{margin:0 0 5px; font-size:1.05rem}
+  #status p{margin:0 0 8px; color:var(--muted); font-size:.92rem}
+  #status code{background:#0c1c34; padding:1px 6px; border-radius:5px; color:#a5f3fc; font-size:.85em}
+  .spinner{flex:none; width:26px; height:26px; border-radius:50%; border:3px solid var(--line);
+        border-top-color:var(--teal); animation:spin 0.9s linear infinite; margin-top:2px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #retry{background:var(--teal); color:#04241f; border:0; border-radius:9px; padding:8px 16px; font-weight:750}
+  footer{max-width:1560px; margin:0 auto; padding:20px 24px 34px; color:var(--faint); font-size:.86rem}
+  footer .foot-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; border-top:1px solid var(--line-soft); padding-top:16px}
+  footer h2{font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+  footer p{margin:0 0 6px}
+
+  @media (max-width:1180px){
+    main{grid-template-columns:1fr 1fr}
+    .map-card{grid-column:1 / -1; order:-1}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *, *::before, *::after{transition:none!important; animation:none!important}
+    .spinner{animation:none!important; border-top-color:var(--line)}
+  }
+  @media (forced-colors: active){
+    :focus-visible{outline:3px solid Highlight; box-shadow:none}
+    .chip, .metric-toggle, #search, .zoom-controls button, .btn-primary{border:1px solid ButtonText}
+    .chip[aria-pressed="true"], .metric-toggle button[aria-pressed="true"]{
+      outline:3px solid Highlight; outline-offset:-3px}
+    .legend .box, .bar-fill{forced-color-adjust:none}
+    .skip-link{border:1px solid ButtonText}
+  }
+  @media (max-width:680px){
+    main{grid-template-columns:1fr; padding:12px 14px}
+    header, footer, #status{padding-left:14px; padding-right:14px}
+    footer .foot-grid{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:96px 1fr 66px}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to map, county search and report card</a>
+
+<header>
+  <p class="eyebrow">FEMA National Risk Index · County-Level GIS Analysis</p>
+  <h1>U.S. Climate &amp; <span class="accent">Flood Risk</span> Atlas</h1>
+  <p class="subtitle">3,144 of 3,232 counties and county equivalents scored overall across 18 natural
+     hazards — expected annual loss, social vulnerability and community resilience — with a county-level
+     screening case study of flood risk in Suffolk County, New York. Pick a hazard, search for a county, or click the map to
+     open its report card. A percentile score of 97.3 means higher modeled risk than 97.3% of the
+     counties scored for that hazard — it is not “97.3% risk” and not a probability.</p>
+  <div class="disclaimer" role="note">
+    <strong>Historical baseline (FEMA NRI v1.20, Dec 2025) — not a climate forecast.</strong>
+    <span>Scores summarize historical records and modeled exposure; record periods differ by hazard
+    (e.g. hurricanes 1851–2024 vs. inland flooding 1996–2023), so hazards are not perfectly comparable,
+    and summing expected annual loss across overlapping hazards (hurricane + coastal flooding + wind
+    from the same storm) may double-count.</span>
+  </div>
+  <div class="stats" role="group" aria-label="Key figures">
+    <div class="stat"><div class="v" id="stat-counties">—</div><div class="l" id="stat-counties-label">counties scored overall, of all counties in the dataset</div></div>
+    <div class="stat"><div class="v">18</div><div class="l">natural hazards — each scored for a different number of counties (n shown on every hazard)</div></div>
+    <div class="stat"><div class="v" id="stat-eal">—</div><div class="l">combined modeled expected annual loss/yr, all hazards, across all 3,232 counties — buildings 70.4% + agriculture 3.1% + population-equivalence 26.5% (not property loss alone)</div></div>
+    <div class="stat"><div class="v" id="stat-suffolk">—</div><div class="l" id="stat-suffolk-label">Suffolk County, NY — overall risk percentile</div></div>
+  </div>
+</header>
+
+<div id="status" role="status" aria-live="polite"></div>
+<div id="sr-announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+<main id="app" hidden tabindex="-1" aria-label="Atlas controls, map and county report">
+  <!-- Hazard switcher -->
+  <section class="card" aria-labelledby="hazard-heading">
+    <h2 id="hazard-heading">Choose a hazard</h2>
+    <p class="hint">Flood hazards are highlighted — they drive the Suffolk County case study.
+       <strong>n</strong> = counties scored for that hazard; a percentile is only relative to those n counties.</p>
+    <div id="hazard-groups"></div>
+    <p class="group-label" id="metric-label">Color counties by</p>
+    <div class="metric-toggle" role="group" aria-labelledby="metric-label">
+      <!-- Disabled until data loads (B4): a pre-load switch used to render a
+           legend of "—" placeholders. JS enables these on successful load. -->
+      <button type="button" id="metric-score" aria-pressed="true" disabled>Risk score</button>
+      <button type="button" id="metric-eal" aria-pressed="false" disabled>EAL total</button>
+      <button type="button" id="metric-ealpc" aria-pressed="false" disabled>EAL per capita</button>
+    </div>
+    <div class="case-study">
+      <h3>Case study: Suffolk County, NY</h3>
+      <p id="case-study-text">Overall percentile <strong>97.3</strong> (higher modeled risk than 97.3%
+         of 3,144 scored counties; FEMA rating: Relatively High), where <strong>inland flooding</strong>
+         alone carries an expected annual loss of <strong>$193M</strong> per year
+         (buildings/agriculture/population-equivalence split in the county report card below).</p>
+      <button type="button" class="btn-primary" id="suffolk-btn" disabled>Explore the Suffolk flood story <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="card map-card" aria-labelledby="map-title">
+    <div class="map-head">
+      <h2 id="map-title">Overall risk</h2>
+      <span class="map-sub" id="map-sub">Percentile among counties scored for the hazard: 97.3 = higher modeled risk than 97.3% of those counties, not 97.3% risk · click a county</span>
+    </div>
+    <div class="map-wrap">
+      <svg id="map" viewBox="0 0 975 610" role="img" tabindex="0"
+           aria-label="Choropleth map of U.S. counties colored by the selected hazard"
+           aria-describedby="map-desc map-keys">
+        <title id="map-svg-title">Choropleth map of U.S. counties colored by the selected hazard</title>
+        <desc id="map-desc">Use the county search to select a county by keyboard; the report card and Top 10 list give exact values.</desc>
+      </svg>
+      <div class="zoom-controls" role="group" aria-label="Map zoom controls">
+        <button type="button" id="zoom-in" aria-label="Zoom in"><span aria-hidden="true">+</span></button>
+        <button type="button" id="zoom-out" aria-label="Zoom out"><span aria-hidden="true">−</span></button>
+        <button type="button" id="zoom-reset" aria-label="Reset map view"><span aria-hidden="true">⌂</span></button>
+      </div>
+    </div>
+    <p class="map-keys" id="map-keys">Keyboard: focus the map, then <kbd>+</kbd>/<kbd>−</kbd> zoom,
+       arrow keys pan, <kbd>0</kbd> resets the view. Select a county with the county search or the Top 10 list.</p>
+    <div class="legend" id="legend" role="group" aria-label="Map legend"></div>
+      <p class="coverage-note" id="coverage-note"><strong>Coverage:</strong> 3,144 of 3,232 counties and
+         county equivalents are scored overall; the other 88 are Insufficient Data for the risk score
+         (not zero risk — their published expected-annual-loss values are still coloured in EAL views).
+         Map coverage is verified after the boundaries load.</p>
+  </section>
+
+  <!-- Search / report / ranking -->
+  <div>
+    <section class="card" aria-labelledby="report-heading">
+      <h2 id="report-heading" class="sr-only">County report card</h2>
+      <div class="search-wrap">
+        <label for="search">Find a county</label>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" role="combobox"
+               placeholder="Try “Suffolk”, “Miami-Dade”, “Harris”…"
+               aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+               aria-haspopup="listbox" aria-describedby="search-hint">
+        <p class="sr-only" id="search-hint">Type at least two letters, then use the up and down arrow keys to choose a county and Enter to open its report card. Escape closes the list.</p>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+        <ul id="search-results" role="listbox" aria-label="County search results"></ul>
+      </div>
+      <div id="report">
+        <p class="placeholder">Select a county on the map or search above to see its report card.</p>
+      </div>
+    </section>
+
+    <section class="card ranking" style="margin-top:16px" aria-labelledby="ranking-title">
+      <h2 id="ranking-title" style="margin-top:0">Top 10 counties — overall risk</h2>
+      <p class="note" style="margin:0 0 6px">Percentile = share of the n scored counties with lower
+         modeled risk (97.3 = higher than 97.3% of them, not 97.3% risk); FEMA rating shown per county.
+         Absolute EAL favors exposure — compare with EAL per capita.</p>
+      <ol id="ranking-list"></ol>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h2>Source</h2>
+      <p id="source-line">Data: FEMA National Risk Index (NRI) v1.20 (December 2025), county-level table —
+         risk scores, expected annual loss (EAL), social vulnerability (Census Community
+         Resilience Estimates in v1.20 — not SoVI/SVI) and community resilience (RESL). Boundaries: U.S. Census Bureau cartographic boundary files (2017 base via
+         us-atlas TopoJSON; 2024 GENZ2024 for Connecticut planning regions and Alaska Chugach/Copper River).</p>
+      <p><strong>Attribution:</strong> This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).</p>
+    </div>
+    <div>
+      <h2>Methodology</h2>
+      <p>Risk scores are national percentiles (0–100): a score of 97.3 means higher modeled risk than
+         97.3% of the counties scored for that hazard (n is shown wherever a score appears) — not 97.3%
+         risk, not an event probability, and always read alongside the FEMA rating word.
+         EAL is an average modeled expected loss per year combining buildings, agriculture and a
+         population-equivalence value ($13.7M per fatality-equivalent in FEMA's methodology; ten injuries = one fatality-equivalent), so it is not property
+         loss alone. “Not Applicable” (grey hatch) means the hazard does not apply / no recorded exposure;
+         “Insufficient Data” (purple hatch) means the county has no risk score — neither means low or
+         zero risk, and territory counties' published EAL values are still shown in EAL views.
+         Percentiles are rounded to 1 decimal place and money to 3 significant figures; the underlying
+         models do not support more precision, and no uncertainty intervals are published here.
+         This is a historical baseline, not a climate forecast or a prediction for any single year.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Hover-only duplicate of report-card data: hidden from AT, which gets the same values via search/report/ranking. -->
+<div id="tooltip" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo-projection@4.0.0/dist/d3-geo-projection.min.js"></script>
+<!-- geoAlbersUsaTerritories is provided by d3-composite-projections (verified:
+     d3-geo-projection@4.0.0 does not export it); the code checks for the
+     function and falls back with an explicit coverage message. -->
+<script src="https://cdn.jsdelivr.net/npm/d3-composite-projections@2.0.0/d3-composite-projections.min.js"></script>
+<script>
+"use strict";
+
+/* =====================================================================
+   U.S. Climate & Flood Risk Atlas — single-file front end
+   Data contracts (produced by sibling agents):
+     ../data/processed/counties.json
+       { metadata:{...}, counties:[{ fips, county, state, stateAbbr,
+         population, buildingValue, area,
+         overall:{ riskScore, riskRating, ealTotal,
+                   ealBuildings, ealAgriculture, ealPopulationEquiv,
+                   ealPopulationPersons,
+                   ealScore, soviScore, soviRating, reslScore, reslRating },
+         hazards:{ ifld:{score,rating,eal,ealBuildings,ealAgriculture,
+                         ealPopulationEquiv,ealPopulationPersons}, ... } }] }
+       Overall score is overall.riskScore ONLY (national percentile rank).
+       The quarantined state-percentile field is never read here.
+       Scores are stored at full source precision and rounded once, at
+       display time, by fmtScore (see its comment; R5-2).
+     ../maps/counties-10m.json
+       us-atlas TopoJSON (unprojected lon/lat); objects.counties, id = FIPS.
+     ../maps/missing_counties.geojson
+       Census GENZ2024 patch for the 11 counties missing from the base
+       (9 CT planning regions + AK Chugach/Copper River). Superseded base
+       geometries and orphan 69085 (no NRI row) are dropped — see buildMap.
+   ===================================================================== */
+
+var DATA_URL = "../data/processed/counties.json";
+var MAP_URL  = "../maps/counties-10m.json";
+var PATCH_URL = "../maps/missing_counties.geojson";
+/* Superseded by the GENZ2024 patch (historic CT counties + Valdez-Cordova)
+   plus orphan 69085 Northern Islands, MP, which has no NRI row and must
+   never be given a fabricated value. */
+var SUPERSEDED_FIPS = { "09001":1, "09003":1, "09005":1, "09007":1, "09009":1,
+  "09011":1, "09013":1, "09015":1, "02261":1, "69085":1 };
+var SUFFOLK_FIPS = "36103";
+
+/* The 18 FEMA NRI hazards, grouped; flood hazards flagged. */
+var HAZARD_GROUPS = [
+  { label: "Composite", hazards: [
+    { code: "overall", name: "Overall Risk" } ] },
+  { label: "Flood", hazards: [
+    { code: "ifld", name: "Inland Flooding",  flood: true },
+    { code: "cfld", name: "Coastal Flooding", flood: true } ] },
+  { label: "Storms & wind", hazards: [
+    { code: "hrcn", name: "Hurricane" },
+    { code: "trnd", name: "Tornado" },
+    { code: "swnd", name: "Strong Wind" },
+    { code: "hail", name: "Hail" },
+    { code: "ltng", name: "Lightning" } ] },
+  { label: "Temperature & winter", hazards: [
+    { code: "hwav", name: "Heat Wave" },
+    { code: "cwav", name: "Cold Wave" },
+    { code: "wntw", name: "Winter Weather" },
+    { code: "istm", name: "Ice Storm" } ] },
+  { label: "Earth, fire & water", hazards: [
+    { code: "erqk", name: "Earthquake" },
+    { code: "wfir", name: "Wildfire" },
+    { code: "drgt", name: "Drought" },
+    { code: "lnds", name: "Landslide" },
+    { code: "avln", name: "Avalanche" },
+    { code: "tsun", name: "Tsunami" },
+    { code: "vlcn", name: "Volcanic Activity" } ] }
+];
+var HAZARDS = {};
+HAZARD_GROUPS.forEach(function (g) {
+  g.hazards.forEach(function (h) { HAZARDS[h.code] = h; });
+});
+
+/* Choropleth ramp: deep navy → teal → green → amber → orange → red.
+   Accessibility (computed 2026-12-23, see review/methodology_round3.md):
+   adjacent-step contrast 1.41–1.95:1 (min was 1.23:1) and adjacent
+   CIE76 ΔE under protanopia/deuteranopia/tritanopia simulation
+   ≥7.2/8.2/10.4 (min was 4.6/7.0/11.8). Adjacent 3:1 for all six steps
+   is mathematically impossible in sRGB (it would need a 3^6 = 729:1
+   end-to-end luminance ratio; the maximum possible is ~21:1), so colour
+   is never the sole encoding: the legend numbers every bin (1 = lowest
+   … 7 = highest) with its numeric range, and tooltips, search, report
+   cards and the ranking list give the exact value and FEMA rating word. */
+var RAMP = ["#1b3358", "#0b5563", "#0d8a6a", "#57a773", "#c9b458", "#e07a3f", "#d62828"];
+var NO_DATA_FILL = "#22314d";
+/* Not Applicable / Insufficient Data must never look like "low risk":
+   light-grey hatch and purple hatch, both outside the navy→red ramp. */
+var NA_FILL = "url(#pattern-na)";
+var INSUFFICIENT_FILL = "url(#pattern-insufficient)";
+var NO_GEOMETRY_DATA_FILL = "#0b1220";
+var SCORE_THRESHOLDS = [10, 30, 50, 70, 85, 95];
+
+var state = {
+  counties: [],          // normalized county records
+  byFips: new Map(),
+  features: [],          // GeoJSON county features
+  hazard: "overall",
+  metric: "score",       // "score" | "eal" | "ealpc"
+  denominators: {},      // hazard code -> n counties with a score
+  ealCounts: {},         // hazard code -> n counties with an EAL value
+  medianEalPerCapita: null,
+  selectedFips: null,
+  loaded: false,         // true only after data+map loaded OK (B4 guard)
+  pendingHazard: null,   // hazard switch queued before load, applied on load
+  pendingMetric: null,   // metric switch queued before load, applied on load
+  coverage: null,        // {drawn, patchLoaded, territoriesShown} from buildMap
+  thresholds: SCORE_THRESHOLDS.slice(),
+  path: null,
+  zoom: null,
+  countyPaths: null
+};
+
+/* ---------------- formatting helpers ---------------- */
+function num(v) {
+  if (v === null || v === undefined || v === "") return null;
+  var n = typeof v === "number" ? v : Number(String(v).replace(/[$,]/g, ""));
+  return isFinite(n) ? n : null;
+}
+function fmtInt(v) {
+  var n = num(v);
+  return n === null ? "—" : Math.round(n).toLocaleString("en-US");
+}
+/* Rounding rule (red-team #11): money to 3 significant figures,
+   percentiles to 1 decimal place — the models support no more. */
+function fmtMoney(v) {
+  var n = num(v);
+  if (n === null) return "—";
+  if (n === 0) return "$0";
+  return new Intl.NumberFormat("en-US", {
+    style: "currency", currency: "USD",
+    notation: "compact", maximumSignificantDigits: 3
+  }).format(n);
+}
+/* Score display: 1 decimal, decimal half-up, rounded ONCE from the
+   full-precision source value (red team round 5, R5-2). counties.json
+   stores scores at full source precision; no intermediate rounding
+   anywhere in the pipeline. The old 2 dp storage double-rounded:
+   Suffolk tornado raw 74.745547… was stored as 74.75 and displayed
+   "74.8" instead of the direct half-up "74.7" (2,817 of 57,314 scores
+   were 0.1 too high); Suffolk RESL raw 94.052162… displays "94.1" and
+   overall 97.328244… displays "97.3". Plain toFixed(1) is not used: it
+   rounds the binary float, so an exact .x5 half can display one tenth
+   low. Instead String(n) gives the shortest decimal that round-trips
+   the float (the source value at float precision); its digits are then
+   rounded half-up directly — the remainder past the tenths digit is
+   >= 0.05 exactly when the hundredths digit is >= 5. Identical rule
+   to score_str in scripts/make_charts.py / make_hero_maps.py, and
+   verified exhaustively against Decimal ROUND_HALF_UP from the CSV
+   for all 57,314 scores. */
+function fmtScore(v) {
+  var n = num(v);
+  if (n === null) return "—";
+  var sign = n < 0 ? "-" : "";
+  var s = String(Math.abs(n)); // shortest round-trip decimal, maybe e-form
+  var mantissa = s, exp = 0, epos = s.search(/[eE]/);
+  if (epos >= 0) { exp = parseInt(s.slice(epos + 1), 10); mantissa = s.slice(0, epos); }
+  var dot = mantissa.indexOf(".");
+  var digits = dot >= 0 ? mantissa.slice(0, dot) + mantissa.slice(dot + 1) : mantissa;
+  var point = (dot >= 0 ? dot : mantissa.length) + exp; // digits before "."
+  var whole, frac;
+  if (point <= 0) {
+    whole = "0";
+    frac = new Array(-point + 1).join("0") + digits;
+  } else if (point >= digits.length) {
+    whole = digits + new Array(point - digits.length + 1).join("0");
+    frac = "";
+  } else {
+    whole = digits.slice(0, point);
+    frac = digits.slice(point);
+  }
+  whole = whole.replace(/^0+(?=\d)/, "");
+  var tenths = parseInt(frac.charAt(0) || "0", 10);
+  if ((frac.charAt(1) || "0") >= "5") { // remainder >= 0.05 → half-up
+    tenths += 1;
+    if (tenths === 10) { // carry into the whole part, digit by digit
+      tenths = 0;
+      var w = whole.split(""), i = w.length - 1;
+      while (i >= 0 && w[i] === "9") { w[i] = "0"; i -= 1; }
+      if (i < 0) w.unshift("1"); else w[i] = String(parseInt(w[i], 10) + 1);
+      whole = w.join("");
+    }
+  }
+  return sign + whole + "." + tenths;
+}
+/* One-line percentile definition, shown wherever a percentile appears. */
+function percentileDef(score, n, what) {
+  if (num(score) === null) return "Not scored — no percentile.";
+  return fmtScore(score) + " = higher modeled " + (what || "risk") + " than " + fmtScore(score) +
+    "% of the " + fmtInt(n) + " counties scored (not " + fmtScore(score) + "% risk, not a probability).";
+}
+function denom(code) { return state.denominators[code || state.hazard]; }
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+/* Concise screen-reader announcements for view/selection changes, instead
+   of a live region around the whole report card (which re-read everything
+   on every hazard/metric switch). */
+function announce(message) {
+  var el = document.getElementById("sr-announcer");
+  if (!el) return;
+  el.textContent = "";
+  window.setTimeout(function () { el.textContent = message; }, 30);
+}
+function reducedMotion() {
+  return typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function motionMs(ms) { return reducedMotion() ? 0 : ms; }
+function ratingClass(rating) {
+  var r = String(rating || "").toLowerCase();
+  if (r.indexOf("very high") >= 0) return "very-high";
+  if (r.indexOf("relatively high") >= 0) return "relatively-high";
+  if (r.indexOf("moderate") >= 0) return "relatively-moderate";
+  if (r.indexOf("relatively low") >= 0) return "relatively-low";
+  if (r.indexOf("very low") >= 0) return "very-low";
+  if (r.indexOf("not applicable") >= 0) return "not-applicable";
+  if (r.indexOf("insufficient") >= 0) return "insufficient-data";
+  return "no-rating";
+}
+function ratingLabel(rating) {
+  var r = String(rating || "").trim();
+  return r || "No rating";
+}
+function countyDisplayName(c) {
+  // Source names are bare ("Suffolk"); add the proper suffix where the
+  // county-equivalent type is unambiguous.
+  var name = c.county || "Unknown county";
+  if (/(county|parish|borough|census area|municipality|municipio)$/i.test(name)) return name;
+  if (c.fips === "24510") return "Baltimore City";   // independent city
+  if (c.fips === "29510") return "St. Louis City";   // independent city
+  if (c.fips === "32510") return name;               // Carson City, NV
+  if (c.stateAbbr === "LA") return name + " Parish";
+  if (c.stateAbbr === "AK" || c.stateAbbr === "PR") return name; // boroughs / municipios
+  return name + " County";
+}
+
+/* ---------------- data normalization ---------------- */
+/* EAL component split — new counties.json schema, same field names on
+   overall and on every hazards.<code>:
+     ealBuildings, ealAgriculture, ealPopulationEquiv (USD/yr),
+     ealPopulationPersons (fatality-equivalent persons/yr).
+   Any field may be null (Not Applicable / Insufficient Data / not yet
+   shipped); nulls are preserved and rendered as "not available", never $0.
+   Returns null only when every component is null. */
+function ealComponents(obj) {
+  if (!obj) return null;
+  var c = {
+    buildings: num(obj.ealBuildings),
+    agriculture: num(obj.ealAgriculture),
+    populationEquiv: num(obj.ealPopulationEquiv),
+    populationPersons: num(obj.ealPopulationPersons)
+  };
+  return (c.buildings === null && c.agriculture === null &&
+          c.populationEquiv === null && c.populationPersons === null) ? null : c;
+}
+function fmtPersons(v) {
+  var n = num(v);
+  if (n === null) return null;
+  return new Intl.NumberFormat("en-US", { maximumSignificantDigits: 3 }).format(n);
+}
+/* Render one EAL split. total may be null; rating explains why.
+   A genuine 0 component renders "$0"; a null component never does. */
+function ealSplitHtml(title, total, comps, rating) {
+  var head = '<div class="eal-split"><h4>' + esc(title) + "</h4>";
+  if (total === null && !comps) {
+    return head + "<p class='note' style='margin:0'><strong>" +
+      esc(ratingLabel(rating)) + " — no expected-annual-loss value</strong> for this " +
+      "selection, so there is no component split to show. This is not $0 and not zero risk.</p></div>";
+  }
+  if (!comps) {
+    return head + "<p class='note' style='margin:0'><strong>Component split unavailable " +
+      "in this dataset:</strong> only total EAL (" + fmtMoney(total) + "/yr) is provided, so the " +
+      "buildings / agriculture / population-equivalence breakdown cannot be shown here yet. " +
+      "In FEMA's methodology the total combines all three, with population-equivalence valued " +
+      "at $13.7M per fatality-equivalent — do not read the total as property loss alone.</p></div>";
+  }
+  function row(label, v, isPersons) {
+    if (v === null) {
+      return "<dt>" + label + '</dt><dd class="comp-null">— not available (not $0)</dd>';
+    }
+    if (isPersons) return "<dt>" + label + "</dt><dd>≈ " + fmtPersons(v) + " persons/yr</dd>";
+    var share = total ? " (" + (100 * v / total).toFixed(1) + "%)" : "";
+    return "<dt>" + label + "</dt><dd>" + fmtMoney(v) + share + "</dd>";
+  }
+  return head + '<dl class="kv" style="margin:4px 0">' +
+    row("Buildings", comps.buildings, false) +
+    row("Agriculture", comps.agriculture, false) +
+    row("Population-equivalence ($13.7M per fatality-equivalent)",
+        comps.populationEquiv, false) +
+    row("Population-equivalence in persons", comps.populationPersons, true) +
+    "</dl><p class='note'>Population-equivalence is a monetized fatality-equivalent value, " +
+    "not property damage — read the parts separately. Shares are of total EAL" +
+    (total === null ? " (total unavailable)" : " (" + fmtMoney(total) + "/yr)") + ".</p></div>";
+}
+function normalizeCounty(raw) {
+  var overall = raw.overall || {};
+  var hazards = {};
+  var rawHazards = raw.hazards || {};
+  Object.keys(rawHazards).forEach(function (code) {
+    var h = rawHazards[code] || {};
+    hazards[String(code).toLowerCase()] = {
+      score: num(h.score !== undefined ? h.score : h.riskScore),
+      rating: h.rating || h.riskRating || null,
+      eal: num(h.eal !== undefined ? h.eal : h.ealTotal),
+      components: ealComponents(h)
+    };
+  });
+  return {
+    fips: String(raw.fips === null || raw.fips === undefined ? "" : raw.fips).padStart(5, "0"),
+    county: raw.county || raw.name || "",
+    state: raw.state || "",
+    stateAbbr: raw.stateAbbr || raw.stateAbbreviation || "",
+    population: num(raw.population),
+    buildingValue: num(raw.buildingValue),
+    area: num(raw.area),
+    overall: {
+      riskScore: num(overall.riskScore),
+      riskRating: overall.riskRating || null,
+      ealTotal: num(overall.ealTotal),
+      ealScore: num(overall.ealScore),
+      soviScore: num(overall.soviScore),
+      soviRating: overall.soviRating || null,
+      reslScore: num(overall.reslScore),
+      reslRating: overall.reslRating || null,
+      components: ealComponents(overall)
+    },
+    hazards: hazards
+  };
+}
+
+/* Value of the current hazard/metric for one county (null = no data). */
+function valueFor(c, hazardCode, metric) {
+  hazardCode = hazardCode || state.hazard;
+  metric = metric || state.metric;
+  var entry = hazardEntry(c, hazardCode);
+  if (metric === "eal") return entry.eal;
+  if (metric === "ealpc") {
+    return (entry.eal !== null && c.population) ? entry.eal / c.population : null;
+  }
+  return entry.score;
+}
+function hazardEntry(c, hazardCode) {
+  if (hazardCode === "overall") {
+    return { score: c.overall.riskScore,
+             rating: c.overall.riskRating, eal: c.overall.ealTotal,
+             components: c.overall.components || null };
+  }
+  return c.hazards[hazardCode] || { score: null, rating: null, eal: null, components: null };
+}
+/* Denominators computed from the loaded data at runtime — never hardcoded. */
+function computeDenominators() {
+  state.denominators = {}; state.ealCounts = {};
+  Object.keys(HAZARDS).forEach(function (code) {
+    state.denominators[code] = state.counties.filter(function (c) {
+      return hazardEntry(c, code).score !== null;
+    }).length;
+    state.ealCounts[code] = state.counties.filter(function (c) {
+      return hazardEntry(c, code).eal !== null;
+    }).length;
+  });
+  var perCapita = state.counties
+    .map(function (c) { return valueFor(c, "overall", "ealpc"); })
+    .filter(function (v) { return v !== null; })
+    .sort(function (a, b) { return a - b; });
+  state.medianEalPerCapita = perCapita.length
+    ? perCapita[Math.floor(perCapita.length / 2)] : null;
+}
+
+/* ---------------- status / error handling ---------------- */
+function showStatus(kind, title, bodyHtml, showRetry) {
+  var el = document.getElementById("status");
+  el.className = "show" + (kind === "error" ? " error" : "");
+  el.setAttribute("role", kind === "error" ? "alert" : "status");
+  el.innerHTML =
+    '<div class="status-box">' +
+      (kind === "loading" ? '<div class="spinner" aria-hidden="true"></div>' : "") +
+      "<div><h2>" + esc(title) + "</h2>" + bodyHtml +
+      (showRetry ? '<button type="button" id="retry">Try again</button>' : "") +
+      "</div></div>";
+  if (showRetry) {
+    document.getElementById("retry").addEventListener("click", function () { load(); });
+  }
+}
+function hideStatus() {
+  var el = document.getElementById("status");
+  el.className = ""; el.innerHTML = "";
+}
+function fetchJson(url) {
+  return fetch(url, { cache: "no-cache" }).then(function (res) {
+    if (!res.ok) throw new Error(url + " returned HTTP " + res.status);
+    return res.json();
+  }).catch(function (err) {
+    throw new Error("Could not load " + url + " (" + err.message + ")");
+  });
+}
+
+/* ---------------- hazard switcher UI ---------------- */
+function buildHazardSwitcher() {
+  var wrap = document.getElementById("hazard-groups");
+  wrap.innerHTML = "";
+  HAZARD_GROUPS.forEach(function (group) {
+    var label = document.createElement("p");
+    label.className = "group-label";
+    label.textContent = group.label;
+    wrap.appendChild(label);
+    var chips = document.createElement("div");
+    chips.className = "chips";
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", group.label + " hazards");
+    group.hazards.forEach(function (h) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (h.flood ? " flood" : "");
+      btn.innerHTML = esc(h.name) + "<small>n=" + fmtInt(denom(h.code)) + " scored</small>";
+      btn.title = h.name + ": " + fmtInt(denom(h.code)) + " of " + fmtInt(state.counties.length) +
+        " counties scored; the rest are Not Applicable or Insufficient Data (not low risk).";
+      btn.dataset.hazard = h.code;
+      btn.setAttribute("aria-pressed", h.code === state.hazard ? "true" : "false");
+      btn.setAttribute("aria-label", h.name + (h.flood ? " (flood hazard)" : "") +
+        ", n=" + fmtInt(denom(h.code)) + " counties scored");
+      btn.addEventListener("click", function () { setHazard(h.code); });
+      chips.appendChild(btn);
+    });
+    wrap.appendChild(chips);
+  });
+}
+/* B4: hazard/metric controls stay disabled until data has loaded, and any
+   switch attempted before then (e.g. a programmatic click during a slow
+   fetch) is queued and applied on load instead of rendering a legend of
+   "—" placeholders against empty denominators. */
+function setControlsEnabled(enabled) {
+  ["metric-score", "metric-eal", "metric-ealpc", "suffolk-btn"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.disabled = !enabled;
+  });
+  document.querySelectorAll(".chip[data-hazard]").forEach(function (btn) {
+    btn.disabled = !enabled;
+  });
+}
+function syncMetricButtons() {
+  ["score", "eal", "ealpc"].forEach(function (m) {
+    document.getElementById("metric-" + m)
+      .setAttribute("aria-pressed", state.metric === m ? "true" : "false");
+  });
+}
+function setHazard(code) {
+  if (!HAZARDS[code]) return;
+  if (!state.loaded) { state.pendingHazard = code; return; }
+  state.hazard = code;
+  document.querySelectorAll(".chip[data-hazard]").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.dataset.hazard === code ? "true" : "false");
+  });
+  refreshChoropleth();
+  renderRanking();
+  renderReport();
+  announce("Showing " + HAZARDS[code].name + ", " +
+    (state.metric === "eal" ? "expected annual loss total"
+     : state.metric === "ealpc" ? "expected annual loss per capita" : "risk score") +
+    ". n=" + fmtInt(denom()) + " counties scored for this hazard.");
+}
+function setMetric(metric) {
+  if (["score", "eal", "ealpc"].indexOf(metric) < 0) return;
+  if (!state.loaded) { state.pendingMetric = metric; return; }
+  state.metric = metric;
+  syncMetricButtons();
+  refreshChoropleth();
+  renderRanking();
+  renderReport();
+  announce("Map now colored by " +
+    (metric === "eal" ? "expected annual loss total"
+     : metric === "ealpc" ? "expected annual loss per capita" : "risk score") +
+    " for " + HAZARDS[state.hazard].name + ".");
+}
+
+/* ---------------- map ---------------- */
+/* Base TopoJSON is unprojected lon/lat. Prefer geoAlbersUsaTerritories
+   (PR/GU/VI/AS/MP insets); fall back to geoAlbersUsa only with the
+   explicit not-shown message in renderCoverageNote(). */
+function firstCoordinate(geometry) {
+  var coords = geometry && geometry.coordinates;
+  while (Array.isArray(coords) && Array.isArray(coords[0])) coords = coords[0];
+  return Array.isArray(coords) ? coords : null;
+}
+function buildMap(topo, patch) {
+  var objects = topo.objects || {};
+  var countiesObj = objects.counties || objects.Counties;
+  if (!countiesObj) throw new Error("TopoJSON has no objects.counties layer.");
+  var base = topojson.feature(topo, countiesObj).features
+    .filter(function (f) { return !SUPERSEDED_FIPS[String(f.id).padStart(5, "0")]; });
+
+  /* Merge the GENZ2024 patch (CT planning regions + AK Chugach/Copper
+     River). Patch wins on any duplicate FIPS. Without the patch those
+     11 counties are simply not drawn — the coverage note says so. */
+  var patchFeatures = (patch && Array.isArray(patch.features)) ? patch.features : [];
+  var byId = new Map();
+  base.forEach(function (f) { byId.set(String(f.id).padStart(5, "0"), f); });
+  patchFeatures.forEach(function (f) {
+    var id = String((f.properties && (f.properties.FIPS || f.properties.GEOID)) || f.id || "")
+      .padStart(5, "0");
+    if (SUPERSEDED_FIPS[id]) return;
+    f.id = id;
+    byId.set(id, f);
+  });
+  state.features = Array.from(byId.values());
+  var fc = { type: "FeatureCollection", features: state.features };
+
+  var sample = null;
+  for (var i = 0; i < state.features.length && !sample; i++) {
+    sample = firstCoordinate(state.features[i].geometry);
+  }
+  var isLonLat = sample && Math.abs(sample[0]) <= 180 && Math.abs(sample[1]) <= 90;
+  var territoriesShown = false;
+  var projection;
+  if (isLonLat && typeof d3.geoAlbersUsaTerritories === "function") {
+    /* Insets for PR/GU/VI/AS/MP as well as AK/HI — nothing silently dropped. */
+    projection = d3.geoAlbersUsaTerritories().fitExtent([[8, 8], [967, 602]], fc);
+    territoriesShown = true;
+  } else if (isLonLat) {
+    projection = d3.geoAlbersUsa().fitExtent([[8, 8], [967, 602]], fc);
+  } else {
+    projection = d3.geoIdentity().fitExtent([[8, 8], [967, 602]], fc);
+  }
+  state.projection = projection;
+  state.coverage = { drawn: state.features.length,
+                     patchLoaded: patchFeatures.length > 0,
+                     patchCount: patchFeatures.length,
+                     territoriesShown: territoriesShown };
+  state.path = d3.geoPath(projection);
+
+  var svg = d3.select("#map");
+  svg.selectAll("*").remove();
+  svg.append("title").attr("id", "map-svg-title")
+    .text("Choropleth map of U.S. counties colored by the selected hazard");
+  svg.append("desc").attr("id", "map-desc")
+    .text("Use the county search to select a county by keyboard; the report card and Top 10 list give exact values.");
+  var defs = svg.append("defs");
+  defs.html(
+    '<pattern id="pattern-na" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="6" height="6" fill="#c3cad4"></rect><rect width="3" height="6" fill="#4b5563"></rect></pattern>' +
+    '<pattern id="pattern-insufficient" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">' +
+      '<rect width="6" height="6" fill="#701a75"></rect><rect width="3" height="6" fill="#f0abfc"></rect></pattern>');
+  var g = svg.append("g").attr("id", "map-g");
+
+  state.countyPaths = g.append("g")
+    .selectAll("path")
+    .data(state.features)
+    .join("path")
+    .attr("class", "county")
+    .attr("d", state.path)
+    .attr("fill", NO_DATA_FILL)
+    .on("pointermove", onCountyHover)
+    .on("pointerleave", hideTooltip)
+    .on("click", function (event, d) {
+      var fips = String(d.id).padStart(5, "0");
+      if (state.byFips.has(fips)) selectCounty(fips, false);
+    });
+
+  if (objects.states) {
+    g.append("path")
+      .attr("class", "state-border")
+      .attr("d", state.path(topojson.mesh(topo, objects.states, function (a, b) { return a !== b; })));
+  }
+  if (objects.nation) {
+    g.append("path")
+      .attr("class", "nation-border")
+      .attr("d", state.path(topojson.feature(topo, objects.nation)));
+  }
+
+  /* Territory callouts (B1): PR/VI/GU/MP/AS draw as specks a few px wide at
+     default zoom (GU ≈7×9, VI ≈10×15 of 975×610), so each cluster gets a
+     dashed minimum-size callout box + bold halo label, positioned from the
+     actual drawn geometry bounds (never hard-coded coordinates). PR+VI
+     share one box — their geometries sit ~3px apart, so separate padded
+     boxes would overlap; each still gets its own label over its cluster.
+     Overlay only: county paths, fills and the 3,232-geometry rendering are
+     untouched, and pointer-events:none keeps hover/click working through
+     the boxes. Labels also state inset placement is not geography. */
+  if (territoriesShown) {
+    var callouts = [
+      { id: "PR-VI", prefixes: ["72", "78"],
+        title: "Puerto Rico (PR, left) and U.S. Virgin Islands (VI, right) insets — placement is not geography",
+        labels: [ { prefix: "72", text: "PR", anchor: "middle", dx: 0, dy: -16 },
+                  { prefix: "78", text: "VI", anchor: "end",    dx: 7, dy: -20 } ] },
+      { id: "MP", prefixes: ["69"],
+        title: "Northern Mariana Islands (MP) inset — placement is not geography",
+        labels: [ { prefix: "69", text: "MP", anchor: "middle", dx: 0, dy: -24 } ] },
+      { id: "GU", prefixes: ["66"],
+        title: "Guam (GU) inset — placement is not geography",
+        labels: [ { prefix: "66", text: "GU", anchor: "start", dx: 26, dy: 5 } ] },
+      { id: "AS", prefixes: ["60"],
+        title: "American Samoa (AS) inset — placement is not geography",
+        labels: [ { prefix: "60", text: "AS", anchor: "middle", dx: 0, dy: 24 } ] }
+    ];
+    var boundsByPrefix = {};
+    state.features.forEach(function (f) {
+      var prefix = String(f.id).padStart(5, "0").slice(0, 2);
+      if (["72", "78", "69", "66", "60"].indexOf(prefix) < 0) return;
+      var b = state.path.bounds(f);
+      if (!isFinite(b[0][0]) || !isFinite(b[0][1])) return;
+      var agg = boundsByPrefix[prefix] ||
+        (boundsByPrefix[prefix] = [[Infinity, Infinity], [-Infinity, -Infinity]]);
+      agg[0][0] = Math.min(agg[0][0], b[0][0]); agg[0][1] = Math.min(agg[0][1], b[0][1]);
+      agg[1][0] = Math.max(agg[1][0], b[1][0]); agg[1][1] = Math.max(agg[1][1], b[1][1]);
+    });
+    var calloutG = g.append("g").attr("aria-hidden", "true");
+    callouts.forEach(function (callout) {
+      var boxes = callout.prefixes
+        .map(function (p) { return boundsByPrefix[p]; })
+        .filter(function (b) { return b && isFinite(b[0][0]); });
+      if (!boxes.length) return; // territory geometry absent: draw nothing, coverage note says so
+      var minX = Math.min.apply(null, boxes.map(function (b) { return b[0][0]; }));
+      var minY = Math.min.apply(null, boxes.map(function (b) { return b[0][1]; }));
+      var maxX = Math.max.apply(null, boxes.map(function (b) { return b[1][0]; }));
+      var maxY = Math.max.apply(null, boxes.map(function (b) { return b[1][1]; }));
+      /* Pad the real bounds, enforce a minimum visible size, clamp in-frame. */
+      var w = Math.max(maxX - minX + 8, 38), h = Math.max(maxY - minY + 8, 22);
+      var x = Math.max(3, Math.min((minX + maxX) / 2 - w / 2, 972 - w));
+      var y = Math.max(3, Math.min((minY + maxY) / 2 - h / 2, 607 - h));
+      var grp = calloutG.append("g");
+      grp.append("title").text(callout.title);
+      grp.append("rect")
+        .attr("class", "territory-callout")
+        .attr("data-territory", callout.id)
+        .attr("x", x).attr("y", y).attr("width", w).attr("height", h)
+        .attr("rx", 6);
+      callout.labels.forEach(function (label) {
+        var b = boundsByPrefix[label.prefix];
+        if (!b || !isFinite(b[0][0])) return;
+        grp.append("text")
+          .attr("class", "inset-label territory-callout-label")
+          .attr("text-anchor", label.anchor)
+          .attr("x", (b[0][0] + b[1][0]) / 2 + label.dx)
+          .attr("y", (b[0][1] + b[1][1]) / 2 + label.dy)
+          .text(label.text);
+      });
+    });
+  }
+
+  state.zoom = d3.zoom()
+    .scaleExtent([1, 12])
+    .on("zoom", function (event) { g.attr("transform", event.transform); });
+  svg.call(state.zoom);
+  document.getElementById("zoom-in").onclick = function () {
+    svg.transition().duration(motionMs(350)).call(state.zoom.scaleBy, 1.5);
+  };
+  document.getElementById("zoom-out").onclick = function () {
+    svg.transition().duration(motionMs(350)).call(state.zoom.scaleBy, 1 / 1.5);
+  };
+  document.getElementById("zoom-reset").onclick = function () {
+    svg.transition().duration(motionMs(450)).call(state.zoom.transform, d3.zoomIdentity);
+  };
+  /* Keyboard map navigation (instructions in #map-keys): +/- zoom, arrows
+     pan, 0 resets. County selection stays with search / Top 10, so the
+     3,232 county shapes are deliberately not individual tab stops. */
+  document.getElementById("map").onkeydown = function (event) {
+    var step = 60, handled = true;
+    if (event.key === "+" || event.key === "=") {
+      svg.transition().duration(motionMs(250)).call(state.zoom.scaleBy, 1.4);
+    } else if (event.key === "-" || event.key === "_") {
+      svg.transition().duration(motionMs(250)).call(state.zoom.scaleBy, 1 / 1.4);
+    } else if (event.key === "0") {
+      svg.transition().duration(motionMs(350)).call(state.zoom.transform, d3.zoomIdentity);
+    } else if (event.key === "ArrowLeft")  { svg.call(state.zoom.translateBy,  step, 0); }
+    else if (event.key === "ArrowRight") { svg.call(state.zoom.translateBy, -step, 0); }
+    else if (event.key === "ArrowUp")    { svg.call(state.zoom.translateBy, 0,  step); }
+    else if (event.key === "ArrowDown")  { svg.call(state.zoom.translateBy, 0, -step); }
+    else handled = false;
+    if (handled) event.preventDefault();
+  };
+  renderCoverageNote();
+}
+/* Honest coverage statement, computed from what actually loaded/drew. */
+function renderCoverageNote() {
+  var el = document.getElementById("coverage-note");
+  if (!el || !state.coverage) return;
+  var total = state.counties.length, scored = denom("overall");
+  var cov = state.coverage;
+  var html = "<strong>Coverage:</strong> " + fmtInt(scored) + " of " + fmtInt(total) +
+    " counties and county equivalents are scored overall; the other " +
+    fmtInt(total - scored) + " are Insufficient Data (purple hatch — not zero risk), " +
+    "including every Puerto Rico municipio and the GU/VI/AS/MP county equivalents. ";
+  html += "The map draws " + fmtInt(cov.drawn) + " county geometries";
+  html += cov.patchLoaded
+    ? " (2017 base boundaries plus the 2024 Census patch for the 9 Connecticut planning " +
+      "regions and Alaska's Chugach/Copper River; superseded historic CT counties and " +
+      "Valdez-Cordova are not drawn, and Northern Islands, MP — which has no NRI row — is excluded). "
+    : " — <strong>the 2024 boundary patch failed to load, so the 9 Connecticut planning regions " +
+      "and Alaska's Chugach/Copper River census areas are not shown on the map</strong> " +
+      "(they remain in search, report cards and rankings). ";
+  html += cov.territoriesShown
+    ? "Puerto Rico, Guam, U.S. Virgin Islands, American Samoa and the Northern Mariana Islands " +
+      "are shown in labeled insets with dashed teal callout boxes (PR/VI bottom-right, " +
+      "MP/GU/AS on the left; inset placement is not geography, and the boxes are " +
+      "annotations only — the county shapes inside them are the real boundaries). "
+    : "<strong>The territories projection (geoAlbersUsaTerritories) is unavailable, so Puerto Rico, " +
+      "Guam, U.S. Virgin Islands, American Samoa and the Northern Mariana Islands are NOT shown " +
+      "on this map</strong> — they remain in search, report cards and rankings. ";
+  html += "Historical baseline (FEMA NRI v1.20, Dec 2025) — not a climate forecast.";
+  el.innerHTML = html;
+}
+function zoomToCounty(fips) {
+  var feature = state.features.filter(function (f) {
+    return String(f.id).padStart(5, "0") === fips;
+  })[0];
+  if (!feature || !state.path || !state.zoom) return;
+  var b = state.path.bounds(feature);
+  var dx = Math.max(b[1][0] - b[0][0], 1), dy = Math.max(b[1][1] - b[0][1], 1);
+  var x = (b[0][0] + b[1][0]) / 2, y = (b[0][1] + b[1][1]) / 2;
+  var k = Math.max(1, Math.min(8, 0.55 / Math.max(dx / 975, dy / 610)));
+  d3.select("#map").transition().duration(motionMs(650)).call(
+    state.zoom.transform,
+    d3.zoomIdentity.translate(975 / 2, 610 / 2).scale(k).translate(-x, -y)
+  );
+}
+
+/* ---------------- choropleth + legend ---------------- */
+function computeThresholds() {
+  if (state.metric === "score") return SCORE_THRESHOLDS.slice();
+  var values = state.counties
+    .map(function (c) { return valueFor(c); })
+    .filter(function (v) { return v !== null && v > 0; })
+    .sort(function (a, b) { return a - b; });
+  if (!values.length) return [];
+  var quantiles = [0.5, 0.7, 0.85, 0.93, 0.97, 0.99];
+  var thresholds = [];
+  quantiles.forEach(function (q) {
+    var v = values[Math.min(values.length - 1, Math.floor(q * values.length))];
+    if (!thresholds.length || v > thresholds[thresholds.length - 1]) thresholds.push(v);
+  });
+  return thresholds;
+}
+function colorFor(value) {
+  if (value === null || value === undefined) return NO_DATA_FILL;
+  var i = 0;
+  while (i < state.thresholds.length && value >= state.thresholds[i]) i++;
+  return RAMP[Math.min(i, RAMP.length - 1)];
+}
+/* Missing values get hatch patterns keyed to the FEMA rating word, so
+   Not Applicable / Insufficient Data can never read as low risk. */
+function fillForCounty(c) {
+  if (!c) return NO_GEOMETRY_DATA_FILL;
+  var value = valueFor(c);
+  if (value !== null) return colorFor(value);
+  var rating = String(hazardEntry(c, state.hazard).rating || "").toLowerCase();
+  if (rating.indexOf("insufficient") >= 0) return INSUFFICIENT_FILL;
+  return NA_FILL; // Not Applicable / No Rating / no value for this metric
+}
+function refreshChoropleth() {
+  state.thresholds = computeThresholds();
+  if (state.countyPaths) {
+    state.countyPaths.attr("fill", function (d) {
+      return fillForCounty(state.byFips.get(String(d.id).padStart(5, "0")));
+    });
+  }
+  var hazard = HAZARDS[state.hazard];
+  var n = denom();
+  document.getElementById("map-title").textContent = hazard.name +
+    (state.metric === "eal" ? " — expected annual loss (total)"
+     : state.metric === "ealpc" ? " — expected annual loss per capita"
+     : " — risk score");
+  document.getElementById("map-sub").textContent =
+    state.metric === "eal"
+      ? "Average modeled expected loss per year (USD), " + fmtInt(state.ealCounts[state.hazard]) +
+        " counties with a value · absolute loss favors populous, high-exposure counties — try EAL per capita · click a county"
+      : state.metric === "ealpc"
+      ? "EAL total ÷ population, per person per year · normalizes away county size/exposure · click a county"
+      : "Percentile among the " + fmtInt(n) + " counties scored for this hazard (of " +
+        fmtInt(state.counties.length) + "): 97.3 = higher modeled risk than 97.3% of those " +
+        fmtInt(n) + ", not 97.3% risk · click a county";
+  renderLegend();
+  updateMapTextAlternative();
+}
+/* Text alternative for the choropleth: current hazard/metric, how many
+   counties have a value, and the three highest counties with the exact
+   values already shown in the Top 10 list — no new figures. */
+function updateMapTextAlternative() {
+  var titleEl = document.getElementById("map-svg-title");
+  var descEl = document.getElementById("map-desc");
+  var svgEl = document.getElementById("map");
+  if (!titleEl || !descEl || !svgEl) return;
+  var hazard = HAZARDS[state.hazard];
+  var metricLabel = state.metric === "eal" ? "expected annual loss (total)"
+    : state.metric === "ealpc" ? "expected annual loss per capita" : "risk score";
+  var n = state.metric === "score" ? denom() : state.ealCounts[state.hazard];
+  var ranked = state.counties
+    .map(function (c) { return { county: c, value: valueFor(c) }; })
+    .filter(function (r) { return r.value !== null; })
+    .sort(function (a, b) { return b.value - a.value; })
+    .slice(0, 3);
+  function valueText(v) {
+    return state.metric === "score" ? fmtScore(v) + " percentile"
+      : fmtMoney(v) + (state.metric === "ealpc" ? " per person per year" : " per year");
+  }
+  var title = "Choropleth map: " + hazard.name + " — " + metricLabel +
+    ", U.S. counties";
+  titleEl.textContent = title;
+  svgEl.setAttribute("aria-label", title);
+  descEl.textContent = fmtInt(n) + " of " + fmtInt(state.counties.length) +
+    " counties have a value for this view; hatched counties are Not Applicable or " +
+    "Insufficient Data, not low risk. " +
+    (ranked.length
+      ? "Highest: " + ranked.map(function (r) {
+          return countyDisplayName(r.county) + ", " + (r.county.stateAbbr || r.county.state) +
+            " (" + valueText(r.value) + ")";
+        }).join("; ") + ". "
+      : "") +
+    "Use the county search or the Top 10 list to select a county; the report card gives exact values.";
+}
+function renderLegend() {
+  var fmt = state.metric === "score" ? fmtScore : fmtMoney;
+  var bounds = [null].concat(state.thresholds, [null]);
+  var html = '<span class="legend-title">' +
+    (state.metric === "eal" ? "EAL total / yr"
+     : state.metric === "ealpc" ? "EAL per capita / yr"
+     : "Risk percentile (n=" + fmtInt(denom()) + " scored)") + "</span>";
+  for (var i = 0; i < RAMP.length; i++) {
+    var lo = bounds[i], hi = bounds[i + 1];
+    if (lo === null && hi === null) continue;
+    var label = lo === null ? "< " + fmt(hi)
+              : hi === null ? fmt(lo) + "+"
+              : fmt(lo) + "–" + fmt(hi);
+    html += '<span class="sw"><span class="box" aria-hidden="true" style="background:' + RAMP[i] + '"></span>' +
+            (i + 1) + " · " + esc(label) + "</span>";
+  }
+  html += '<span class="sw"><span class="box na" aria-hidden="true"></span>Not Applicable — hazard does not apply / ' +
+          'no recorded exposure (not low risk)</span>';
+  html += '<span class="sw"><span class="box insufficient" aria-hidden="true"></span>Insufficient Data — no risk score ' +
+          '(not zero risk; published EAL still coloured in EAL views)</span>';
+  html += '<span class="legend-note">Bins are numbered 1 (lowest) to 7 (highest) with numeric ' +
+          'ranges — colour alone does not identify a bin; hover, search, or click a county for its ' +
+          'exact value and FEMA rating word. In score view, hatched counties are outside the risk ramp on purpose: ' +
+          fmtInt(state.counties.length - denom()) + " of " + fmtInt(state.counties.length) +
+          " counties have no " + esc(HAZARDS[state.hazard].name) +
+          " score. Historical baseline (FEMA NRI v1.20, Dec 2025) — not a climate forecast.</span>";
+  document.getElementById("legend").innerHTML = html;
+}
+
+/* ---------------- tooltip ---------------- */
+function onCountyHover(event, d) {
+  var fips = String(d.id).padStart(5, "0");
+  var c = state.byFips.get(fips);
+  var tip = document.getElementById("tooltip");
+  if (!c) {
+    tip.innerHTML = '<div class="t-name">FIPS ' + esc(fips) + '</div>' +
+                    '<div class="t-row">No data in counties.json</div>';
+  } else {
+    var entry = hazardEntry(c, state.hazard);
+    var scoreLine = entry.score !== null
+      ? esc(HAZARDS[state.hazard].name) + " percentile: <strong>" + fmtScore(entry.score) +
+        "</strong> of n=" + fmtInt(denom()) + " scored · FEMA rating: " + esc(ratingLabel(entry.rating)) +
+        '<div class="t-row">' + esc(percentileDef(entry.score, denom())) + "</div>"
+      : esc(HAZARDS[state.hazard].name) + ": <strong>" + esc(ratingLabel(entry.rating)) +
+        "</strong> — not scored (n=" + fmtInt(denom()) + " scored); not low or zero risk";
+    tip.innerHTML =
+      '<div class="t-name">' + esc(countyDisplayName(c)) + ", " + esc(c.stateAbbr || c.state) + "</div>" +
+      '<div class="t-row">' + scoreLine + "</div>" +
+      (entry.eal !== null
+        ? '<div class="t-row">Expected annual loss: <strong>' + fmtMoney(entry.eal) + "</strong>/yr" +
+          (c.population ? " · <strong>" + fmtMoney(entry.eal / c.population) + "</strong> per capita" : "") + "</div>"
+        : '<div class="t-row">Expected annual loss: <strong>no value</strong> (' +
+          esc(ratingLabel(entry.rating)) + ') — not $0</div>');
+  }
+  tip.style.opacity = "1";
+  var pad = 14;
+  var x = Math.min(event.clientX + pad, window.innerWidth - 300);
+  var y = Math.min(event.clientY + pad, window.innerHeight - 130);
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+function hideTooltip() {
+  document.getElementById("tooltip").style.opacity = "0";
+}
+
+/* ---------------- county report card ---------------- */
+function selectCounty(fips, zoom, silent) {
+  if (!state.byFips.has(fips)) return;
+  state.selectedFips = fips;
+  if (state.countyPaths) {
+    state.countyPaths
+      .classed("selected", function (d) { return String(d.id).padStart(5, "0") === fips; })
+      .raise();
+  }
+  renderReport();
+  if (!silent) {
+    var c = state.byFips.get(fips);
+    announce(countyDisplayName(c) + ", " + (c.stateAbbr || c.state) +
+      " selected. Overall risk percentile " + fmtScore(c.overall.riskScore) +
+      " (n=" + fmtInt(denom("overall")) + " scored), FEMA rating " +
+      ratingLabel(c.overall.riskRating) + ". Report card updated.");
+  }
+  if (zoom) zoomToCounty(fips);
+}
+function renderReport() {
+  var el = document.getElementById("report");
+  var c = state.byFips.get(state.selectedFips);
+  if (!c) {
+    el.innerHTML = '<p class="placeholder">Select a county on the map or search above to see its report card.</p>';
+    return;
+  }
+  var o = c.overall;
+  var percentile = o.riskScore; // national percentile rank; riskScore only
+  var entry = hazardEntry(c, state.hazard);
+
+  var topHazards = Object.keys(c.hazards)
+    .map(function (code) {
+      return { code: code, name: (HAZARDS[code] || {}).name || code.toUpperCase(),
+               flood: !!(HAZARDS[code] && HAZARDS[code].flood),
+               eal: c.hazards[code].eal, score: c.hazards[code].score };
+    })
+    .filter(function (h) { return h.eal !== null && h.eal > 0; })
+    .sort(function (a, b) { return b.eal - a.eal; })
+    .slice(0, 6);
+  var maxEal = topHazards.length ? topHazards[0].eal : 0;
+
+  var barsHtml = topHazards.length
+    ? topHazards.map(function (h) {
+        var pct = maxEal > 0 ? Math.max(2, (h.eal / maxEal) * 100) : 0;
+        var hEntry = hazardEntry(c, h.code);
+        var scoreNote = h.score !== null
+          ? "percentile " + fmtScore(h.score) + " · n=" + fmtInt(denom(h.code)) + " · " + ratingLabel(hEntry.rating)
+          : ratingLabel(hEntry.rating) + " · n=" + fmtInt(denom(h.code)) + " scored";
+        return '<div class="bar-row">' +
+          '<span class="bar-label" title="' + esc(h.name + " — " + percentileDef(h.score, denom(h.code))) + '">' +
+            esc(h.name) + "<small>" + esc(scoreNote) + "</small>" +
+            '<span class="sr-only">. ' + esc(percentileDef(h.score, denom(h.code))) + "</span></span>" +
+          '<span class="bar-track" aria-hidden="true"><span class="bar-fill' + (h.flood ? " flood" : "") +
+            '" style="display:block;width:' + pct.toFixed(1) + '%"></span></span>' +
+          '<span class="bar-val">' + fmtMoney(h.eal) + "</span></div>";
+      }).join("")
+    : '<p class="placeholder">No hazard-level expected-loss data for this county.</p>';
+
+  var ealSplit = ealSplitHtml("What the total EAL is made of",
+    o.ealTotal, o.components, o.riskRating);
+  var hazardSplit = ealSplitHtml(
+    "What the " + HAZARDS[state.hazard].name + " EAL is made of",
+    entry.eal, entry.components, entry.rating);
+  var ealPerCapita = valueFor(c, "overall", "ealpc");
+  var selectedLine = entry.score !== null
+    ? "percentile <strong>" + fmtScore(entry.score) + "</strong> (n=" + fmtInt(denom()) +
+      " scored; FEMA rating: " + esc(ratingLabel(entry.rating)) + "). " +
+      esc(percentileDef(entry.score, denom()))
+    : "<strong>" + esc(ratingLabel(entry.rating)) + "</strong> — not scored for this hazard " +
+      "(n=" + fmtInt(denom()) + " counties scored); this is not low or zero risk.";
+
+  el.innerHTML =
+    '<h3 class="report-name">' + esc(countyDisplayName(c)) + "</h3>" +
+    '<p class="report-sub">' + esc(c.state) + (c.stateAbbr ? " (" + esc(c.stateAbbr) + ")" : "") +
+      " · FIPS " + esc(c.fips) + "</p>" +
+    '<div class="big-row">' +
+      '<div class="big"><div class="v">' + fmtScore(percentile) + "</div>" +
+        '<div class="l">overall risk percentile (n=' + fmtInt(denom("overall")) + " scored)</div>" +
+        '<span class="rating ' + ratingClass(o.riskRating) + '">FEMA rating: ' + esc(ratingLabel(o.riskRating)) + "</span>" +
+        '<div class="def">' + esc(percentileDef(percentile, denom("overall"))) + "</div></div>" +
+      '<div class="big"><div class="v">' + fmtMoney(o.ealTotal) + "</div>" +
+        '<div class="l">total expected annual loss/yr, all hazards</div>' +
+        '<div class="def"><strong>' + fmtMoney(ealPerCapita) + " per capita</strong>" +
+          (state.medianEalPerCapita !== null
+            ? " vs. national county median " + fmtMoney(state.medianEalPerCapita) : "") +
+          " — absolute EAL reflects exposure (people + building value), per-capita EAL normalizes it.</div></div>" +
+    "</div>" + ealSplit +
+    '<dl class="kv">' +
+      "<dt>Population</dt><dd>" + fmtInt(c.population) + "</dd>" +
+      "<dt>Building value exposed</dt><dd>" + fmtMoney(c.buildingValue) + "</dd>" +
+      "<dt>Land area</dt><dd>" + (c.area === null ? "—" : fmtInt(c.area) + " sq mi") + "</dd>" +
+      "<dt>Social vulnerability (percentile, n=" + fmtInt(denom("overall")) + ")</dt><dd>" + fmtScore(o.soviScore) +
+        (o.soviRating ? " · " + esc(ratingLabel(o.soviRating)) : "") + "</dd>" +
+      "<dt>Community resilience (RESL percentile, n=" + fmtInt(denom("overall")) + ")</dt><dd>" + fmtScore(o.reslScore) +
+        (o.reslRating ? " · " + esc(ratingLabel(o.reslRating)) : "") + "</dd>" +
+    "</dl>" +
+    '<div class="selected-hazard"><strong>' + esc(HAZARDS[state.hazard].name) + "</strong> in this county: " +
+      selectedLine +
+      (entry.eal !== null
+        ? " Expected annual loss <strong>" + fmtMoney(entry.eal) + "</strong>/yr" +
+          (c.population ? " (<strong>" + fmtMoney(entry.eal / c.population) + "</strong> per capita)" : "") + "."
+        : " No expected-annual-loss value for this hazard — not $0.") + "</div>" +
+    (state.hazard === "overall" ? "" : hazardSplit) +
+    '<div class="bars"><h4>Top hazards by expected annual loss</h4>' +
+    '<p class="note" style="margin:0 0 6px">Each percentile is relative only to the n counties scored ' +
+    'for that hazard. Historical baseline (FEMA NRI v1.20, Dec 2025) — not a climate forecast.</p>' +
+    barsHtml + "</div>";
+}
+
+/* ---------------- top-10 ranking ---------------- */
+function renderRanking() {
+  var hazard = HAZARDS[state.hazard];
+  document.getElementById("ranking-title").textContent =
+    "Top 10 counties — " + hazard.name.toLowerCase() +
+    (state.metric === "eal" ? " EAL total (n=" + fmtInt(state.ealCounts[state.hazard]) + " with a value)"
+     : state.metric === "ealpc" ? " EAL per capita (n=" + fmtInt(state.ealCounts[state.hazard]) + " with a value)"
+     : " risk percentile (n=" + fmtInt(denom()) + " scored)");
+  var ranked = state.counties
+    .map(function (c) { return { county: c, value: valueFor(c) }; })
+    .filter(function (r) { return r.value !== null; })
+    .sort(function (a, b) { return b.value - a.value; })
+    .slice(0, 10);
+  var list = document.getElementById("ranking-list");
+  list.innerHTML = "";
+  if (!ranked.length) {
+    list.innerHTML = '<li class="placeholder">No data for this selection.</li>';
+    return;
+  }
+  ranked.forEach(function (r) {
+    var c = r.county;
+    var entry = hazardEntry(c, state.hazard);
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Select " + countyDisplayName(c) + ", " + (c.stateAbbr || c.state) +
+      ": " + (state.metric === "score"
+        ? fmtScore(r.value) + " percentile, n=" + fmtInt(denom()) + " scored"
+        : fmtMoney(r.value) + (state.metric === "ealpc" ? " per person" : " per year")) +
+      ", FEMA rating " + ratingLabel(entry.rating));
+    btn.innerHTML =
+      '<span><span class="r-name">' + esc(countyDisplayName(c)) + '</span> ' +
+      '<span class="r-state">' + esc(c.stateAbbr || c.state) + "</span></span>" +
+      '<span class="r-val">' +
+        (state.metric === "score" ? fmtScore(r.value)
+         : fmtMoney(r.value) + (state.metric === "ealpc" ? "/person" : "")) +
+        "<small>" + esc(ratingLabel(entry.rating)) +
+        (state.metric === "score"
+          ? " · n=" + fmtInt(denom()) + " · EAL " + fmtMoney(entry.eal)
+          : " · percentile " + fmtScore(entry.score) + " (n=" + fmtInt(denom()) + ")" +
+            (state.metric === "ealpc" ? " · EAL total " + fmtMoney(entry.eal) : "")) +
+        "</small></span>";
+    btn.addEventListener("click", function () { selectCounty(c.fips, true); });
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+}
+
+/* ---------------- search ---------------- */
+function setupSearch() {
+  var input = document.getElementById("search");
+  var results = document.getElementById("search-results");
+  var searchStatus = document.getElementById("search-status");
+  var currentMatches = [];
+  var activeIndex = -1; // aria-activedescendant combobox pattern
+
+  function setActive(index) {
+    activeIndex = index;
+    Array.prototype.forEach.call(results.children, function (li, i) {
+      var isActive = i === index && li.getAttribute("role") === "option";
+      li.classList.toggle("active", isActive);
+      if (li.getAttribute("role") === "option") {
+        li.setAttribute("aria-selected", isActive ? "true" : "false");
+      }
+    });
+    if (index >= 0 && currentMatches[index]) {
+      input.setAttribute("aria-activedescendant", "search-option-" + index);
+    } else {
+      input.removeAttribute("aria-activedescendant");
+    }
+  }
+  function close() {
+    results.className = "";
+    results.innerHTML = "";
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    currentMatches = [];
+    activeIndex = -1;
+  }
+  function choose(c) {
+    input.value = countyDisplayName(c) + ", " + (c.stateAbbr || c.state);
+    close();
+    if (searchStatus) searchStatus.textContent = "";
+    selectCounty(c.fips, true);
+  }
+  input.addEventListener("input", function () {
+    var q = input.value.trim().toLowerCase();
+    if (q.length < 2) {
+      close();
+      if (searchStatus) searchStatus.textContent = "";
+      return;
+    }
+    currentMatches = state.counties.filter(function (c) {
+      return (c.county + " " + c.state + " " + c.stateAbbr).toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) {
+      var aStarts = a.county.toLowerCase().indexOf(q) === 0 ? 0 : 1;
+      var bStarts = b.county.toLowerCase().indexOf(q) === 0 ? 0 : 1;
+      return aStarts - bStarts || (b.population || 0) - (a.population || 0);
+    }).slice(0, 8);
+    results.innerHTML = "";
+    activeIndex = -1;
+    input.removeAttribute("aria-activedescendant");
+    if (!currentMatches.length) {
+      var empty = document.createElement("li");
+      empty.className = "sr-empty";
+      empty.setAttribute("role", "option");
+      empty.setAttribute("aria-disabled", "true");
+      empty.setAttribute("aria-selected", "false");
+      empty.textContent = "No county matches \u201C" + input.value.trim() + "\u201D.";
+      results.appendChild(empty);
+      if (searchStatus) searchStatus.textContent = "No county matches your search.";
+    } else {
+      currentMatches.forEach(function (c, i) {
+        var li = document.createElement("li");
+        li.id = "search-option-" + i;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", "false");
+        li.innerHTML = "<span>" + esc(countyDisplayName(c)) + '</span><span class="sr-state">' +
+                        esc(c.state) + "</span>";
+        li.addEventListener("click", function () { choose(c); });
+        li.addEventListener("mousemove", function () { setActive(i); });
+        results.appendChild(li);
+      });
+      if (searchStatus) {
+        searchStatus.textContent = currentMatches.length +
+          (currentMatches.length === 1 ? " county" : " counties") +
+          " found. Use the arrow keys and Enter to choose.";
+      }
+    }
+    results.className = "open";
+    input.setAttribute("aria-expanded", "true");
+  });
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!currentMatches.length) return;
+      event.preventDefault();
+      var delta = event.key === "ArrowDown" ? 1 : -1;
+      var next = activeIndex + delta;
+      if (next < 0) next = currentMatches.length - 1;
+      if (next >= currentMatches.length) next = 0;
+      setActive(next);
+    } else if (event.key === "Enter" && currentMatches.length) {
+      event.preventDefault();
+      choose(currentMatches[activeIndex >= 0 ? activeIndex : 0]);
+    } else if (event.key === "Escape") {
+      if (results.className === "open") {
+        event.preventDefault();
+        close();
+      }
+    } else if (event.key === "Tab") {
+      close();
+    }
+  });
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".search-wrap")) close();
+  });
+}
+
+/* ---------------- header stats + metadata ---------------- */
+function renderHeaderStats(metadata) {
+  var scored = denom("overall");
+  document.getElementById("stat-counties").textContent =
+    fmtInt(scored) + " / " + fmtInt(state.counties.length);
+  document.getElementById("stat-counties-label").textContent =
+    "counties scored overall (" + fmtInt(state.counties.length - scored) +
+    " Insufficient Data — not zero risk)";
+  var totalEal = state.counties.reduce(function (sum, c) {
+    return sum + (c.overall.ealTotal || 0);
+  }, 0);
+  document.getElementById("stat-eal").textContent = totalEal > 0 ? fmtMoney(totalEal) : "—";
+
+  var suffolk = state.byFips.get(SUFFOLK_FIPS);
+  if (suffolk) {
+    var pct = suffolk.overall.riskScore;
+    document.getElementById("stat-suffolk").innerHTML =
+      fmtScore(pct) + " <small>percentile</small>";
+    document.getElementById("stat-suffolk-label").textContent =
+      "Suffolk County, NY — " + percentileDef(pct, denom("overall")) +
+      " FEMA rating: " + ratingLabel(suffolk.overall.riskRating) + ".";
+    var ifld = suffolk.hazards.ifld;
+    var cfld = suffolk.hazards.cfld;
+    if (ifld && ifld.eal !== null) {
+      document.getElementById("case-study-text").innerHTML =
+        "Overall percentile <strong>" + fmtScore(pct) + "</strong> (n=" + fmtInt(denom("overall")) +
+        " scored; FEMA rating: " + esc(ratingLabel(suffolk.overall.riskRating)) + "). " +
+        "<strong>Inland flooding</strong>: percentile <strong>" + fmtScore(ifld.score) + "</strong> (n=" +
+        fmtInt(denom("ifld")) + "; " + esc(ratingLabel(ifld.rating)) + "), EAL <strong>" +
+        fmtMoney(ifld.eal) + "</strong>/yr" +
+        (cfld && cfld.score !== null
+          ? "; <strong>coastal flooding</strong> percentile <strong>" + fmtScore(cfld.score) +
+            "</strong> but only among n=" + fmtInt(denom("cfld")) + " scored coastal counties (" +
+            esc(ratingLabel(cfld.rating)) + ")" : "") +
+        ". Total EAL " + fmtMoney(suffolk.overall.ealTotal) + "/yr is <strong>" +
+        fmtMoney(valueFor(suffolk, "overall", "ealpc")) + " per capita</strong>" +
+        (state.medianEalPerCapita !== null
+          ? " vs. a national county median of " + fmtMoney(state.medianEalPerCapita) +
+            " — the headline total is driven by exposure, not per-person loss" : "") +
+        " (buildings/agriculture/population-equivalence split in the county report card below).";
+    }
+  }
+  if (metadata && (metadata.source || metadata.version || metadata.generated)) {
+    var bits = [];
+    if (metadata.source) bits.push(String(metadata.source));
+    if (metadata.version) bits.push("version " + metadata.version);
+    if (metadata.generated) bits.push("generated " + metadata.generated);
+    document.getElementById("source-line").textContent =
+      "Data: " + bits.join(" · ") +
+      ". Risk scores, expected annual loss (EAL), social vulnerability (Census Community " +
+      "Resilience Estimates in v1.20 — not SoVI/SVI) and community resilience (RESL). Boundaries: U.S. Census Bureau cartographic boundary " +
+      "files (2017 base via us-atlas TopoJSON; 2024 GENZ2024 for Connecticut planning regions " +
+      "and Alaska Chugach/Copper River). Historical baseline (FEMA NRI v1.20, Dec 2025) — " +
+      "not a climate forecast.";
+  }
+}
+
+/* ---------------- boot ---------------- */
+function load() {
+  state.loaded = false;               // B4: controls off until load succeeds
+  setControlsEnabled(false);
+  if (typeof d3 === "undefined" || typeof topojson === "undefined") {
+    showStatus("error", "Map libraries failed to load",
+      "<p>D3 / topojson-client could not be fetched from the CDN. Check your connection and try again.</p>", true);
+    return;
+  }
+  showStatus("loading", "Loading the atlas…",
+    "<p>Fetching county risk data and map boundaries.</p>", false);
+
+  Promise.all([fetchJson(DATA_URL), fetchJson(MAP_URL),
+               fetchJson(PATCH_URL).catch(function () { return null; })])
+    .then(function (results) {
+      var data = results[0], topo = results[1], patch = results[2];
+      var rawCounties = Array.isArray(data) ? data : (data.counties || []);
+      if (!rawCounties.length) {
+        throw new Error(DATA_URL + " loaded but contains no counties array.");
+      }
+      state.counties = rawCounties.map(normalizeCounty)
+        .filter(function (c) { return c.fips && c.fips !== "00000"; });
+      state.byFips = new Map(state.counties.map(function (c) { return [c.fips, c]; }));
+
+      /* Apply any hazard/metric switch queued before load (B4) so the
+         first render already reflects it — never a "—" placeholder legend. */
+      if (state.pendingHazard && HAZARDS[state.pendingHazard]) {
+        state.hazard = state.pendingHazard;
+      }
+      if (state.pendingMetric) state.metric = state.pendingMetric;
+      state.pendingHazard = null;
+      state.pendingMetric = null;
+
+      computeDenominators();
+      buildHazardSwitcher();
+      buildMap(topo, patch);
+      setupSearch();
+      renderHeaderStats(data.metadata || {});
+      syncMetricButtons();
+      refreshChoropleth();
+      renderRanking();
+
+      state.loaded = true;
+      setControlsEnabled(true);
+      document.getElementById("app").hidden = false;
+      hideStatus();
+
+      /* Open on the case study so the story is visible immediately. */
+      if (state.byFips.has(SUFFOLK_FIPS)) selectCounty(SUFFOLK_FIPS, false, true);
+      else renderReport();
+    })
+    .catch(function (err) {
+      state.loaded = false;           // B4: stay disabled; retry re-enables
+      setControlsEnabled(false);
+      document.getElementById("app").hidden = true;
+      showStatus("error", "The atlas data could not be loaded",
+        "<p>" + esc(err.message) + "</p>" +
+        "<p>This page expects <code>" + esc(DATA_URL) + "</code> and <code>" + esc(MAP_URL) +
+        "</code> next to the <code>app/</code> folder, served over HTTP " +
+        "(browsers block <code>fetch()</code> from <code>file://</code> pages — " +
+        "try <code>python3 -m http.server</code> from the project root). " +
+        "If the data pipeline is still running, wait for those files to appear and retry.</p>",
+        true);
+    });
+}
+
+document.getElementById("metric-score").addEventListener("click", function () { setMetric("score"); });
+document.getElementById("metric-eal").addEventListener("click", function () { setMetric("eal"); });
+document.getElementById("metric-ealpc").addEventListener("click", function () { setMetric("ealpc"); });
+document.getElementById("suffolk-btn").addEventListener("click", function () {
+  if (!state.loaded) return;          // B4: no-op before data loads
+  setHazard("ifld");
+  selectCounty(SUFFOLK_FIPS, true);
+  document.querySelector(".map-card").scrollIntoView(
+    { behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+});
+
+load();
+</script>
+</body>
+</html>
